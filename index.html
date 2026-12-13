@@ -16,7 +16,7 @@ input,select{background:var(--panel);color:var(--text);border:1px solid var(--bo
 input{flex:1;min-width:180px}
 main{max-width:1200px;margin:auto;padding:0 16px 28px;display:grid;grid-template-columns:1fr;gap:14px}
 @media(min-width:900px){main{grid-template-columns:2fr 1fr}}
-.mapwrap{background:linear-gradient(180deg,#0e2a4a,#0a1f3a);border:1px solid var(--border);border-radius:16px;overflow:hidden;position:relative}
+.mapwrap{background:#19a7c4;border:1px solid var(--border);border-radius:16px;overflow:auto;position:relative;max-height:78vh}.mapinner{position:relative;width:100%;min-width:100%}.mapinner img{display:block;width:100%;height:auto}.zoombar{position:sticky;top:10px;left:10px;z-index:5;display:flex;gap:6px;padding:10px}.zoombar button{padding:8px 12px}.pinbtn{position:absolute;transform:translate(-50%,-100%);width:34px;height:34px;border-radius:50% 50% 50% 0;rotate:-45deg;background:var(--accent);border:2px solid #fff;color:#fff;font-weight:800;display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.45);z-index:4}.pinbtn span{rotate:45deg}.pinbtn.visited{background:#35c759}
 svg{display:block;width:100%;height:auto}
 .land{fill:#1f7a4d;stroke:#8fe3b0;stroke-width:2}
 .land2{fill:#2a9d63}
@@ -55,42 +55,12 @@ footer{max-width:1200px;margin:auto;padding:0 16px 24px;color:var(--muted);font-
 </div>
 </header>
 <main>
-<section class="mapwrap" aria-label="Mapa de Leonida">
-<svg viewBox="0 0 1000 760" role="img" aria-label="Mapa estilizado completo de Leonida">
-<!-- Mar -->
-<rect width="1000" height="760" fill="#0d2b4d"/>
-<text class="water-label" x="60" y="120">Golfo de Leonida</text>
-<text class="water-label" x="820" y="430">Oceano Atlântico</text>
-<text class="water-label" x="330" y="725">Estreito de Leonida</text>
-<!-- Massa de terra principal (estilizada) -->
-<path class="land" d="M120,300 L180,210 L330,150 L520,120 L700,140 L800,210 L830,330 L790,470 L720,560 L640,600 L520,590 L430,620 L350,580 L300,500 L210,470 L140,410 Z"/>
-<!-- Panhandle / Port Gellhorn -->
-<path class="land2" d="M90,330 L150,260 L260,250 L300,320 L240,400 L130,400 Z"/>
-<!-- Grassrivers -->
-<path d="M360,500 L560,480 L640,560 L560,625 L420,625 L350,565 Z" fill="#176b57" opacity=".85"/>
-<!-- Lago Leonida -->
-<ellipse cx="575" cy="330" rx="85" ry="55" fill="#2f7fc4"/>
-<text class="city" x="520" y="335">Lago Leonida</text>
-<!-- Leonida Keys -->
-<g fill="#2a9d63" stroke="#8fe3b0">
-<ellipse cx="430" cy="665" rx="55" ry="16"/><ellipse cx="330" cy="690" rx="60" ry="15"/>
-<ellipse cx="225" cy="705" rx="55" ry="14"/><ellipse cx="130" cy="715" rx="45" ry="12"/>
-</g>
-<path d="M470,625 L430,660 L335,685 L230,700 L135,710" stroke="#ffd166" stroke-width="3" fill="none" stroke-dasharray="8 6"/>
-<!-- Regiões -->
-<text class="region" x="430" y="185">MOUNT KALAGA</text>
-<text class="city" x="455" y="205">Parque Nacional</text>
-<text class="region" x="105" y="300">PORT GELLHORN</text>
-<text class="city" x="130" y="380">Starlet Motel</text>
-<text class="region" x="455" y="285">AMBROSIA</text>
-<text class="region" x="690" y="455">VICE CITY</text>
-<text class="city" x="700" y="478">Vice Beach</text>
-<text class="region" x="425" y="555">GRASSRIVERS</text>
-<text class="city" x="400" y="578">Watson Bay</text>
-<text class="region" x="255" y="660">LEONIDA KEYS</text>
-<text class="city" x="405" y="650">Key Lento</text>
-<g id="pins"></g>
-</svg>
+<section class="mapwrap" aria-label="Mapa completo de Leonida">
+<div class="zoombar"><button type="button" id="zoomIn">+</button><button type="button" id="zoomOut" class="secondary">−</button><button type="button" id="zoomReset" class="secondary">Mapa inteiro</button></div>
+<div class="mapinner" id="mapInner">
+<img src="https://mygta.co/_astro/leonida-map.DlwuCr0X_ZIKUkx.webp" alt="Mapa oficial completo do estado de Leonida, com Vice City, Port Gellhorn, Ambrosia, Mount Kalaga, Grassrivers e Leonida Keys">
+<div id="pins"></div>
+</div>
 </section>
 <aside class="panel">
 <h2 id="detailTitle">Selecione um ponto</h2>
@@ -102,10 +72,10 @@ footer{max-width:1200px;margin:auto;padding:0 16px 24px;color:var(--muted);font-
 <div class="list" id="list"></div>
 </aside>
 </main>
-<footer>Mapa estilizado e não oficial, feito por fã. Posições aproximadas para referência durante o jogo. GTA e Leonida são marcas da Rockstar Games.</footer>
+<footer>Mapa oficial de Leonida © Rockstar Games, usado como referência em site de fã não oficial. Posições dos pinos aproximadas.</footer>
 <script>
 const POINTS=[
- {id:1,name:"Início da missão do assassino dos manequins",category:"missoes",region:"Starlet Motel, Port Gellhorn (Kelly County)",x:17,y:43,confidence:"confirmado",
+ {id:1,name:"Início da missão do assassino dos manequins",category:"missoes",region:"Starlet Motel, Port Gellhorn (Kelly County)",x:28.5,y:37,confidence:"confirmado",
   description:"Missão opcional Gellhorn's Missing Tourists, disponível a partir do Capítulo 2. Comece examinando os cartazes de pessoas desaparecidas na recepção do Starlet Motel, em Port Gellhorn. Isso adiciona a Kelly County Tip Line aos contatos. Depois, vá ao armazém abandonado em frente à oficina do Moses: a porta da frente emperra, então contorne pelo lado direito e entre rastejando pelo buraco baixo na parede. Lá dentro, siga até a sala com luz vermelha e atravesse a cortina de plástico para chegar à sala de troféus com as cabeças de manequim e as fotos das vítimas.",
   sourceUrl:"https://www.dualshockers.com/gta-6-how-to-find-port-gellhorn-s-missing-tourists/"}
 ];
@@ -122,9 +92,10 @@ function render(){
  const pins=document.getElementById("pins");pins.innerHTML="";
  const list=document.getElementById("list");list.innerHTML="";
  visible().forEach((p,i)=>{
-  const g=document.createElementNS("http://www.w3.org/2000/svg","g");
-  g.setAttribute("class","pin"+(visited.has(p.id)?" visited":""));
-  g.innerHTML=`<circle cx="${p.x*10}" cy="${p.y*7.6}" r="15"></circle><text x="${p.x*10}" y="${p.y*7.6+4}">${i+1}</text>`;
+  const g=document.createElement("button");
+  g.type="button";g.className="pinbtn"+(visited.has(p.id)?" visited":"");
+  g.style.left=p.x+"%";g.style.top=p.y+"%";g.title=p.name;
+  g.innerHTML=`<span>${i+1}</span>`;
   g.addEventListener("click",()=>select(p));pins.appendChild(g);
   const b=document.createElement("button");b.className="card";
   b.innerHTML=`${i+1}. ${p.name}<small>${labels[p.category]} · ${p.region}${visited.has(p.id)?" · visitado":""}</small>`;
@@ -149,6 +120,11 @@ document.getElementById("visitedBtn").addEventListener("click",()=>{
 });
 document.getElementById("search").addEventListener("input",render);
 document.getElementById("filter").addEventListener("change",render);
+let zoom=1;const mapInner=document.getElementById("mapInner");
+function setZoom(z){zoom=Math.min(4,Math.max(1,z));mapInner.style.width=(zoom*100)+"%";}
+document.getElementById("zoomIn").addEventListener("click",()=>setZoom(zoom*1.4));
+document.getElementById("zoomOut").addEventListener("click",()=>setZoom(zoom/1.4));
+document.getElementById("zoomReset").addEventListener("click",()=>setZoom(1));
 render(); if(POINTS[0])select(POINTS[0]);
 </script>
 </body>
