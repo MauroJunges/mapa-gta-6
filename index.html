@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa GTA 6 — Leonida</title>
+<meta name="description" content="Mapa interativo de GTA 6 com missões, itens e lugares de Leonida.">
+<style>
+:root{--bg:#0b1020;--panel:#141b33;--panel2:#1a2342;--text:#f4f6ff;--muted:#aab4d6;--accent:#ff4fa3;--accent2:#ffb347;--border:#2a3560}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(1200px 700px at 80% -10%,#2a1b4d,transparent),var(--bg);color:var(--text)}
+header{padding:20px 16px 8px;max-width:1200px;margin:auto}
+h1{margin:0;font-size:clamp(28px,5vw,44px);letter-spacing:.5px}h1 span{color:var(--accent)}
+.sub{color:var(--muted);margin:6px 0 14px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+input,select{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:15px}
+input{flex:1;min-width:180px}
+main{max-width:1200px;margin:auto;padding:0 16px 28px;display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:900px){main{grid-template-columns:2fr 1fr}}
+.mapwrap{background:linear-gradient(180deg,#0e2a4a,#0a1f3a);border:1px solid var(--border);border-radius:16px;overflow:hidden;position:relative}
+svg{display:block;width:100%;height:auto}
+.land{fill:#1f7a4d;stroke:#8fe3b0;stroke-width:2}
+.land2{fill:#2a9d63}
+.water-label{fill:#7fb6e8;font-size:15px;font-style:italic}
+.region{fill:#fff;font-weight:700;font-size:17px;text-shadow:0 1px 3px #000}
+.city{fill:#ffe9a8;font-size:13px;font-weight:600}
+.pin{cursor:pointer}
+.pin circle{fill:var(--accent);stroke:#fff;stroke-width:2}
+.pin text{fill:#fff;font-size:12px;font-weight:800;text-anchor:middle;pointer-events:none}
+.pin.visited circle{fill:#35c759}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px}
+.panel h2{margin:0 0 8px;font-size:20px}
+.badge{display:inline-block;background:var(--panel2);border:1px solid var(--border);color:var(--accent2);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin-right:6px}
+.muted{color:var(--muted)}a{color:#7fd0ff}
+button{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer}
+button.secondary{background:var(--panel2);border:1px solid var(--border)}
+.list{display:grid;gap:8px;margin-top:12px}
+.card{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;cursor:pointer;text-align:left;color:var(--text);font-weight:600}
+.card small{display:block;color:var(--muted);font-weight:400;margin-top:2px}
+footer{max-width:1200px;margin:auto;padding:0 16px 24px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>Mapa <span>GTA 6</span> — Leonida</h1>
+<p class="sub">Missões, itens e lugares marcados para saber onde ir. Toque em um pino para ver os detalhes.</p>
+<div class="controls">
+<input id="search" type="search" placeholder="Buscar ponto, região ou categoria…">
+<select id="filter">
+<option value="">Todas as categorias</option>
+<option value="missoes">Missões</option><option value="armas">Armas</option>
+<option value="carros">Carros</option><option value="coletaveis">Coletáveis</option>
+<option value="lugares">Lugares</option><option value="segredos">Segredos</option>
+<option value="dinheiro">Dinheiro</option><option value="outro">Outro</option>
+</select>
+</div>
+</header>
+<main>
+<section class="mapwrap" aria-label="Mapa de Leonida">
+<svg viewBox="0 0 1000 760" role="img" aria-label="Mapa estilizado completo de Leonida">
+<!-- Mar -->
+<rect width="1000" height="760" fill="#0d2b4d"/>
+<text class="water-label" x="60" y="120">Golfo de Leonida</text>
+<text class="water-label" x="820" y="430">Oceano Atlântico</text>
+<text class="water-label" x="330" y="725">Estreito de Leonida</text>
+<!-- Massa de terra principal (estilizada) -->
+<path class="land" d="M120,300 L180,210 L330,150 L520,120 L700,140 L800,210 L830,330 L790,470 L720,560 L640,600 L520,590 L430,620 L350,580 L300,500 L210,470 L140,410 Z"/>
+<!-- Panhandle / Port Gellhorn -->
+<path class="land2" d="M90,330 L150,260 L260,250 L300,320 L240,400 L130,400 Z"/>
+<!-- Grassrivers -->
+<path d="M360,500 L560,480 L640,560 L560,625 L420,625 L350,565 Z" fill="#176b57" opacity=".85"/>
+<!-- Lago Leonida -->
+<ellipse cx="575" cy="330" rx="85" ry="55" fill="#2f7fc4"/>
+<text class="city" x="520" y="335">Lago Leonida</text>
+<!-- Leonida Keys -->
+<g fill="#2a9d63" stroke="#8fe3b0">
+<ellipse cx="430" cy="665" rx="55" ry="16"/><ellipse cx="330" cy="690" rx="60" ry="15"/>
+<ellipse cx="225" cy="705" rx="55" ry="14"/><ellipse cx="130" cy="715" rx="45" ry="12"/>
+</g>
+<path d="M470,625 L430,660 L335,685 L230,700 L135,710" stroke="#ffd166" stroke-width="3" fill="none" stroke-dasharray="8 6"/>
+<!-- Regiões -->
+<text class="region" x="430" y="185">MOUNT KALAGA</text>
+<text class="city" x="455" y="205">Parque Nacional</text>
+<text class="region" x="105" y="300">PORT GELLHORN</text>
+<text class="city" x="130" y="380">Starlet Motel</text>
+<text class="region" x="455" y="285">AMBROSIA</text>
+<text class="region" x="690" y="455">VICE CITY</text>
+<text class="city" x="700" y="478">Vice Beach</text>
+<text class="region" x="425" y="555">GRASSRIVERS</text>
+<text class="city" x="400" y="578">Watson Bay</text>
+<text class="region" x="255" y="660">LEONIDA KEYS</text>
+<text class="city" x="405" y="650">Key Lento</text>
+<g id="pins"></g>
+</svg>
+</section>
+<aside class="panel">
+<h2 id="detailTitle">Selecione um ponto</h2>
+<div id="detailMeta"></div>
+<p id="detailRegion" class="muted"></p>
+<p id="detailText">Os pontos marcados aparecem no mapa e na lista abaixo.</p>
+<p id="detailSource"></p>
+<button id="visitedBtn" class="secondary" hidden>Marcar como visitado</button>
+<div class="list" id="list"></div>
+</aside>
+</main>
+<footer>Mapa estilizado e não oficial, feito por fã. Posições aproximadas para referência durante o jogo. GTA e Leonida são marcas da Rockstar Games.</footer>
+<script>
+const POINTS=[
+ {id:1,name:"Início da missão do assassino dos manequins",category:"missoes",region:"Starlet Motel, Port Gellhorn (Kelly County)",x:17,y:43,confidence:"confirmado",
+  description:"Missão opcional Gellhorn's Missing Tourists, disponível a partir do Capítulo 2. Comece examinando os cartazes de pessoas desaparecidas na recepção do Starlet Motel, em Port Gellhorn. Isso adiciona a Kelly County Tip Line aos contatos. Depois, vá ao armazém abandonado em frente à oficina do Moses: a porta da frente emperra, então contorne pelo lado direito e entre rastejando pelo buraco baixo na parede. Lá dentro, siga até a sala com luz vermelha e atravesse a cortina de plástico para chegar à sala de troféus com as cabeças de manequim e as fotos das vítimas.",
+  sourceUrl:"https://www.dualshockers.com/gta-6-how-to-find-port-gellhorn-s-missing-tourists/"}
+];
+const labels={missoes:"Missões",armas:"Armas",carros:"Carros",coletaveis:"Coletáveis",lugares:"Lugares",segredos:"Segredos",dinheiro:"Dinheiro",outro:"Outro"};
+let selected=null;
+const visited=new Set(JSON.parse(localStorage.getItem("mapa-gta6-visited")||"[]"));
+function saveVisited(){localStorage.setItem("mapa-gta6-visited",JSON.stringify([...visited]))}
+function visible(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const f=document.getElementById("filter").value;
+ return POINTS.filter(p=>(!f||p.category===f)&&(!q||(p.name+" "+p.region+" "+labels[p.category]).toLowerCase().includes(q)));
+}
+function render(){
+ const pins=document.getElementById("pins");pins.innerHTML="";
+ const list=document.getElementById("list");list.innerHTML="";
+ visible().forEach((p,i)=>{
+  const g=document.createElementNS("http://www.w3.org/2000/svg","g");
+  g.setAttribute("class","pin"+(visited.has(p.id)?" visited":""));
+  g.innerHTML=`<circle cx="${p.x*10}" cy="${p.y*7.6}" r="15"></circle><text x="${p.x*10}" y="${p.y*7.6+4}">${i+1}</text>`;
+  g.addEventListener("click",()=>select(p));pins.appendChild(g);
+  const b=document.createElement("button");b.className="card";
+  b.innerHTML=`${i+1}. ${p.name}<small>${labels[p.category]} · ${p.region}${visited.has(p.id)?" · visitado":""}</small>`;
+  b.addEventListener("click",()=>select(p));list.appendChild(b);
+ });
+ if(!visible().length)list.innerHTML='<p class="muted">Nenhum ponto encontrado.</p>';
+}
+function select(p){
+ selected=p;
+ document.getElementById("detailTitle").textContent=p.name;
+ document.getElementById("detailMeta").innerHTML=`<span class="badge">${labels[p.category]}</span><span class="badge">${p.confidence==="confirmado"?"Confirmado":"Especulação"}</span>`;
+ document.getElementById("detailRegion").textContent=p.region;
+ document.getElementById("detailText").textContent=p.description;
+ document.getElementById("detailSource").innerHTML=p.sourceUrl?`<a href="${p.sourceUrl}" target="_blank" rel="noopener">Fonte</a>`:"";
+ const btn=document.getElementById("visitedBtn");btn.hidden=false;
+ btn.textContent=visited.has(p.id)?"Marcar como não visitado":"Marcar como visitado";
+}
+document.getElementById("visitedBtn").addEventListener("click",()=>{
+ if(!selected)return;
+ visited.has(selected.id)?visited.delete(selected.id):visited.add(selected.id);
+ saveVisited();render();select(selected);
+});
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("filter").addEventListener("change",render);
+render(); if(POINTS[0])select(POINTS[0]);
+</script>
+</body>
+</html>
