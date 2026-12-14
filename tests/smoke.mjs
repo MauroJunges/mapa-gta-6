@@ -28,6 +28,7 @@ check("link compartilhado abre no pino", js.text.includes('location.hash.match(/
 const showAll = js.text.slice(js.text.indexOf('"showAllBtn"'), js.text.indexOf('"showAllBtn"') + 200);
 check("Mostrar todos não resseleciona o pino do link", !showAll.includes("location.hash")&&showAll.includes("selectedIds.clear()"));
 check("visitado verde no pino e na lista", css.text.includes(".pinbtn.visited{background:#22c55e")&&css.text.includes(".card.visited"));
+check("filtros em duas colunas no celular", css.text.includes(".controls{grid-template-columns:1fr 1fr!important;gap:12px!important}"));
 check("filtros empilhados no celular", css.text.includes(".controls{display:grid;grid-template-columns:1fr;gap:10px}"));
 check("grupo de pinos abre em leque com linhas", js.text.includes("spiderLegPolylineOptions")&&js.text.includes("spiderfyOnMaxZoom:true"));
 const priv = await get("privacidade.html");
