@@ -112,3 +112,5 @@ footer{padding:18px;text-align:center}
 #resultCount{color:#ffd6e7;font-size:13px}
 .mapwrap{height:min(74vh,820px)!important;min-height:520px}
 #map{height:100%!important;min-height:520px}
+.controls>*{width:100%}
+.controls input,.controls select{box-sizing:border-box}
