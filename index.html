@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mapa GTA 6 — Leonida</title>
-<meta name="description" content="Mapa interativo de GTA 6 com missões, itens e lugares de Leonida.">
+<meta name="description" content="Mapa interativo de GTA 6 em clima de Natal anime, com missões, itens e lugares de Leonida.">
 <style>
 :root{--bg:#0b1020;--panel:#141b33;--panel2:#1a2342;--text:#f4f6ff;--muted:#aab4d6;--accent:#ff4fa3;--accent2:#ffb347;--border:#2a3560}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(1200px 700px at 80% -10%,#2a1b4d,transparent),var(--bg);color:var(--text)}
@@ -37,6 +37,29 @@ button.secondary{background:var(--panel2);border:1px solid var(--border)}
 .card{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;cursor:pointer;text-align:left;color:var(--text);font-weight:600}
 .card small{display:block;color:var(--muted);font-weight:400;margin-top:2px}
 footer{max-width:1200px;margin:auto;padding:0 16px 24px;color:var(--muted);font-size:13px}
+
+/* Natal anime kawaii */
+:root{--bg:#2a1030;--panel:#fff5f8;--panel2:#ffe8f1;--text:#5b2140;--muted:#9a5b7d;--accent:#ff5d8f;--accent2:#ffb3c9;--border:#ffc2d6}
+body{background:linear-gradient(180deg,#3b1748 0%,#6d1f4d 45%,#a62b5a 100%);color:#fff;font-family:"Comic Sans MS","Chalkboard SE",system-ui,sans-serif;overflow-x:hidden}
+h1{color:#fff;text-shadow:0 3px 0 #ff5d8f,0 6px 18px rgba(0,0,0,.35)}
+h1 span{color:#ffd6e7}
+h1::before{content:"🎄 "}
+h1::after{content:" ✨"}
+.sub{color:#ffe3ef}
+input,select,button{border-radius:999px!important;border:2px solid #ffc2d6!important;background:#fff5f8!important;color:#5b2140!important;box-shadow:0 4px 0 #ff9fbe}
+button{cursor:pointer;font-weight:700}
+.card{background:linear-gradient(180deg,#ffffff,#fff0f6)!important;color:#5b2140!important;border:2px solid #ffc2d6!important;border-radius:20px!important;box-shadow:0 6px 0 rgba(255,93,143,.35)}
+.card:hover{transform:translateY(-2px) rotate(-.4deg)}
+.mapwrap{border:4px solid #fff!important;border-radius:28px!important;box-shadow:0 0 0 4px #ff8fb5,0 18px 40px rgba(0,0,0,.35)}
+.pinbtn{background:radial-gradient(circle at 35% 30%,#fff 0 18%,#ff5d8f 20% 100%)!important;border:2px solid #fff!important;box-shadow:0 0 12px #ffb3c9,0 4px 10px rgba(0,0,0,.35)!important}
+.pinbtn.visited{background:radial-gradient(circle at 35% 30%,#fff 0 18%,#2fbf71 20% 100%)!important}
+.garland{position:fixed;top:0;left:0;right:0;height:34px;z-index:50;pointer-events:none;background:radial-gradient(circle at 12px 10px,#ffd166 0 5px,transparent 6px),radial-gradient(circle at 42px 18px,#ff5d8f 0 5px,transparent 6px),radial-gradient(circle at 72px 10px,#7bf1a8 0 5px,transparent 6px),radial-gradient(circle at 102px 18px,#8ecbff 0 5px,transparent 6px);background-size:120px 34px;filter:drop-shadow(0 0 6px rgba(255,209,102,.9))}
+.snow{position:fixed;inset:0;z-index:49;pointer-events:none;overflow:hidden}
+.flake{position:absolute;top:-4vh;color:#fff;text-shadow:0 0 8px #ffd6e7;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.mascot{position:fixed;right:14px;bottom:12px;z-index:51;font-size:44px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));animation:bob 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9px) rotate(4deg)}}
+footer{color:#ffe3ef!important}
 </style>
 </head>
 <body>
@@ -266,5 +289,5 @@ document.getElementById("zoomOut").addEventListener("click",()=>setZoom(zoom/1.4
 document.getElementById("zoomReset").addEventListener("click",()=>setZoom(1));
 render(); if(POINTS[0])select(POINTS[0]);
 </script>
-</body>
+<div class="garland"></div><div class="snow" id="snow"></div><div class="mascot" title="Feliz Natal!">🎅</div><script>const snow=document.getElementById("snow");for(let i=0;i<70;i++){const f=document.createElement("span");f.className="flake";f.textContent=["❄","✦","•"][i%3];f.style.left=Math.random()*100+"vw";f.style.fontSize=(10+Math.random()*16)+"px";f.style.opacity=.45+Math.random()*.55;f.style.animationDuration=(7+Math.random()*9)+"s";f.style.animationDelay=(-Math.random()*12)+"s";snow.appendChild(f)}</script></body>
 </html>
