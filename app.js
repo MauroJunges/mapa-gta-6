@@ -20,7 +20,7 @@ const W=2805,H=3840;
 const map=L.map("map",{crs:L.CRS.Simple,minZoom:-2,maxZoom:4,zoomSnap:.25,attributionControl:false});
 const bounds=[[0,0],[H,W]];
 L.imageOverlay("https://mygta.co/_astro/leonida-map.DlwuCr0X_ZIKUkx.webp",bounds).addTo(map);
-map.fitBounds(bounds);
+map.fitBounds(bounds);setTimeout(()=>{map.invalidateSize();map.fitBounds(bounds);},300);
 const layer=L.layerGroup().addTo(map);
 function latlng(p){return[(100-p.y)/100*H,p.x/100*W]}
 function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
@@ -65,6 +65,6 @@ clearBtn.addEventListener("click",()=>{searchEl.value="";clearBtn.hidden=true;re
 document.getElementById("filter").addEventListener("change",render);
 document.getElementById("sectorFilter").addEventListener("change",render);
 document.getElementById("regionFilter").addEventListener("change",e=>{render();const b=sectorBounds[e.target.value];
- if(!e.target.value){map.fitBounds(bounds);return;}
+ if(!e.target.value){map.fitBounds(bounds);setTimeout(()=>{map.invalidateSize();map.fitBounds(bounds);},300);return;}
  map.fitBounds([[(100-b[3])/100*H,b[0]/100*W],[(100-b[1])/100*H,b[2]/100*W]]);});
 fetch("points.json").then(r=>r.json()).then(d=>{POINTS=d;render();if(POINTS[0])select(POINTS[0]);});

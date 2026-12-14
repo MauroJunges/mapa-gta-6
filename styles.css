@@ -114,3 +114,6 @@ footer{padding:18px;text-align:center}
 #map{height:100%!important;min-height:520px}
 .controls>*{width:100%}
 .controls input,.controls select{box-sizing:border-box}
+
+header{position:static!important}
+.controls{position:sticky;top:0;z-index:40;background:rgba(42,16,48,.92);padding:10px;border-radius:18px;backdrop-filter:blur(12px)}
