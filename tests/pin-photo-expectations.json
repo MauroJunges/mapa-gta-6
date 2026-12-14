@@ -1,0 +1,226 @@
+[
+  {
+    "id": 44,
+    "name": "Ammu-Nation — Biff's Gun Supply",
+    "sourceId": "ammu-nation-024",
+    "x": 36.3,
+    "y": 31.78,
+    "photo": "https://fbritoferreira.github.io/gta6/screenshots/gta6-ammu-nation-024.webp"
+  },
+  {
+    "id": 139,
+    "name": "Ferruccio Tucci — Decor District (roupas formais)",
+    "sourceId": "clothing-041",
+    "x": 50.84,
+    "y": 41.46,
+    "photo": "https://fbritoferreira.github.io/gta6/screenshots/gta6-clothing-041.webp"
+  },
+  {
+    "id": 178,
+    "name": "Arma única — Couch Potato Mustang .357 (magnum)",
+    "sourceId": "weapon-spawn-078",
+    "x": 21.24,
+    "y": 34.47,
+    "photo": "https://fbritoferreira.github.io/gta6/screenshots/gta6-weapon-spawn-078.webp"
+  },
+  {
+    "id": 266,
+    "name": "Carro raro — Pegassi Valiant Tempesta (pintura policial)",
+    "sourceId": "standout-vehicle-042",
+    "x": 60.73,
+    "y": 44.94,
+    "photo": "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-042.webp"
+  },
+  {
+    "id": 275,
+    "name": "Carro raro — Andrew Node's Thrax (Bugatti grátis)",
+    "sourceId": "standout-vehicle-049",
+    "x": 55.93,
+    "y": 49.96,
+    "photo": "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-049.webp"
+  },
+  {
+    "id": 279,
+    "name": "Carro raro — Pegassi Charred Toros (dourado e preto)",
+    "sourceId": "standout-vehicle-041",
+    "x": 48.39,
+    "y": 43.86,
+    "photo": "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-041.webp"
+  },
+  {
+    "id": 282,
+    "name": "Carro raro — Buckingham Bourbon Windsor (donk dourado)",
+    "sourceId": "standout-vehicle-040",
+    "x": 50.08,
+    "y": 42.81,
+    "photo": "https://fbritoferreira.github.io/gta6/screenshots/standout-vehicle-040.webp"
+  },
+  {
+    "id": 310,
+    "name": "Carro raro — Albany Teniente Manana (lowrider)",
+    "sourceId": "standout-vehicle-076",
+    "x": 40.18,
+    "y": 68.26,
+    "photo": "https://fbritoferreira.github.io/gta6/screenshots/gta6-standout-vehicle-076.webp"
+  },
+  {
+    "id": 339,
+    "name": "Marco WAiNK 23/31 — Wild Hog Point Radar Base",
+    "sourceId": "waink-landmark-013",
+    "x": 16.21,
+    "y": 36.56,
+    "photo": "https://fbritoferreira.github.io/gta6/screenshots/gta6-waink-landmark-013.webp"
+  },
+  {
+    "id": 349,
+    "name": "WAiNK Curiosidade 2/35 — Wreck of the Meerwunder",
+    "sourceId": "waink-curiosity-001",
+    "x": 26.89,
+    "y": 13.25,
+    "photo": "https://fbritoferreira.github.io/gta6/screenshots/gta6-waink-curiosity-001.webp"
+  },
+  {
+    "id": 351,
+    "name": "WAiNK Curiosidade 4/35 — Derelict Spy Vessel",
+    "sourceId": "waink-landmark-029",
+    "x": 25.55,
+    "y": 84,
+    "photo": "https://fbritoferreira.github.io/gta6/screenshots/gta6-waink-landmark-029.webp"
+  },
+  {
+    "id": 357,
+    "name": "WAiNK Curiosidade 10/35 — Mermaid Display",
+    "sourceId": "waink-curiosity-023",
+    "x": 52.91,
+    "y": 59.82,
+    "photo": "https://fbritoferreira.github.io/gta6/screenshots/gta6-waink-curiosity-023.webp"
+  },
+  {
+    "id": 359,
+    "name": "WAiNK Curiosidade 12/35 — Intriguing Substance",
+    "sourceId": "waink-curiosity-006",
+    "x": 45.83,
+    "y": 19.01,
+    "photo": "https://fbritoferreira.github.io/gta6/screenshots/gta6-waink-curiosity-006.webp"
+  },
+  {
+    "id": 363,
+    "name": "WAiNK Curiosidade 16/35 — NoFlusher Homestead",
+    "sourceId": "waink-curiosity-025",
+    "x": 29.07,
+    "y": 72.22,
+    "photo": "https://fbritoferreira.github.io/gta6/screenshots/gta6-waink-curiosity-025.webp"
+  },
+  {
+    "id": 366,
+    "name": "WAiNK Curiosidade 19/35 — Pet Cemetery",
+    "sourceId": "waink-curiosity-008",
+    "x": 25.27,
+    "y": 20.46,
+    "photo": "https://fbritoferreira.github.io/gta6/screenshots/gta6-waink-curiosity-008.webp"
+  },
+  {
+    "id": 369,
+    "name": "WAiNK Curiosidade 22/35 — Belville Topiary",
+    "sourceId": "waink-curiosity-016",
+    "x": 46.74,
+    "y": 39.46,
+    "photo": "https://fbritoferreira.github.io/gta6/screenshots/gta6-waink-curiosity-016.webp"
+  },
+  {
+    "id": 372,
+    "name": "WAiNK Curiosidade 25/35 — Goose Key Carcass",
+    "sourceId": "waink-curiosity-030",
+    "x": 20.49,
+    "y": 79.64,
+    "photo": "https://fbritoferreira.github.io/gta6/screenshots/gta6-waink-curiosity-030.webp"
+  },
+  {
+    "id": 373,
+    "name": "WAiNK Curiosidade 26/35 — C0-B8 Engine",
+    "sourceId": "waink-curiosity-003",
+    "x": 31.89,
+    "y": 14.79,
+    "photo": "https://fbritoferreira.github.io/gta6/screenshots/gta6-waink-curiosity-003.webp"
+  },
+  {
+    "id": 377,
+    "name": "WAiNK Curiosidade 30/35 — Fingerpost",
+    "sourceId": "waink-curiosity-033",
+    "x": 23.6,
+    "y": 81.74,
+    "photo": "https://fbritoferreira.github.io/gta6/screenshots/waink-curiosity-033.webp"
+  },
+  {
+    "id": 378,
+    "name": "WAiNK Curiosidade 31/35 — Spaceship House",
+    "sourceId": "waink-curiosity-012",
+    "x": 36.79,
+    "y": 32.6,
+    "photo": "https://fbritoferreira.github.io/gta6/screenshots/gta6-waink-curiosity-012.webp"
+  },
+  {
+    "id": 396,
+    "name": "WAiNK Escultura 14/23 — Blanco Memorial",
+    "sourceId": "waink-sculpture-013",
+    "x": 55.82,
+    "y": 47.57,
+    "photo": "https://fbritoferreira.github.io/gta6/screenshots/gta6-waink-sculpture-013.webp"
+  },
+  {
+    "id": 542,
+    "name": "Cofre de missão — Yasmani: Donovan Banks & Co. (código 0104)",
+    "sourceId": "smash-n-grab-007",
+    "x": 46.24,
+    "y": 60.18,
+    "photo": "https://fbritoferreira.github.io/gta6/screenshots/gta6-smash-n-grab-007.webp"
+  },
+  {
+    "id": 3315,
+    "name": "Posto Xero Gas — Hamlet",
+    "sourceId": "gas-station-018",
+    "x": 36.52,
+    "y": 66.08,
+    "photo": "https://fbritoferreira.github.io/gta6/screenshots/gta6-gas-station-018.webp"
+  },
+  {
+    "id": 3345,
+    "name": "Posto LTD Gas — Capri",
+    "sourceId": "gas-station-028",
+    "x": 19.33,
+    "y": 49.41,
+    "photo": "https://fbritoferreira.github.io/gta6/screenshots/gta6-gas-station-028.webp"
+  },
+  {
+    "id": 3354,
+    "name": "Posto 247 Gas — Belville",
+    "sourceId": "gas-station-047",
+    "x": 43.33,
+    "y": 39.11,
+    "photo": "https://fbritoferreira.github.io/gta6/screenshots/gta6-gas-station-047.webp"
+  },
+  {
+    "id": 3419,
+    "name": "One-Eyed Willie's Auto Shop (mod shop) — Lake Leonida",
+    "sourceId": "vehicle-mod-shop-015",
+    "x": 43.21,
+    "y": 25.06,
+    "photo": "https://fbritoferreira.github.io/gta6/screenshots/gta6-vehicle-mod-shop-015.webp"
+  },
+  {
+    "id": 3673,
+    "name": "Slinger — Decor District (roupas)",
+    "sourceId": "clothing-013",
+    "x": 50.4,
+    "y": 42,
+    "photo": "https://fbritoferreira.github.io/gta6/screenshots/gta6-clothing-013.webp"
+  },
+  {
+    "id": 3691,
+    "name": "Nola — Peacock Bay (roupas formais)",
+    "sourceId": "clothing-035",
+    "x": 45.8,
+    "y": 59.79,
+    "photo": "https://fbritoferreira.github.io/gta6/screenshots/gta6-clothing-035.webp"
+  }
+]

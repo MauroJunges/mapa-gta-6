@@ -1,18 +1,33 @@
 function chapterOf(p){const t=(p.description+' '+p.region).toLowerCase();const m=t.match(/cap[ií]tulo\s*([1-9])/);return m?Number(m[1]):1}
 let POINTS=[];
+let coordinateRegionById=new Map();
+const regionNames={vice:"Vice City e Vice Beach",keys:"Leonida Keys",gellhorn:"Port Gellhorn e Kelly County",ambrosia:"Ambrosia",kalaga:"Mount Kalaga e Lummox County",grass:"Grassrivers, Hamlet e Mariana County",leonard:"Leonard County (Belville e Waning Sands)"};
+const regionCodes=new Map(Object.entries(regionNames).map(([code,name])=>[name,code]));
 const labels={missoes:"Missões",armas:"Armas",carros:"Carros",coletaveis:"Coletáveis",lugares:"Lugares",segredos:"Segredos",dinheiro:"Dinheiro",lojas:"Lojas e serviços",corridas:"Corridas",acrobacias:"Acrobacias",golfe:"Golfe",basquete:"Basquete",videogames:"Videogames",sinuca:"Sinuca",pesca:"Pesca",caca:"Caça e animais",academia:"Academia",tiro:"Estandes de tiro",gangues:"Operações de gangue",aeroportos:"Aeroportos",casas:"Casas seguras e garagens"};
 let selected=null;const selectedIds=new Set();
 const visited=new Set(JSON.parse(localStorage.getItem("mapa-gta6-visited")||"[]"));
 function saveVisited(){localStorage.setItem("mapa-gta6-visited",JSON.stringify([...visited]))}
-function regionOf(p){const r=(p.region+" "+p.name).toLowerCase();
- if(/vice city|vice beach|ocean beach|downtown|crosstown|stockyard|rockridge|balsero|salton|tequesta|little cuba|la perle|peacock|decor|southside|washington|waxman|vespucci|starfish|dalton|vice-dale/.test(r))return"vice";
- if(/key lento|leonida keys|permit|southwind|mile zero|catalan|shoeless|goose key/.test(r))return"keys";
- if(/port gellhorn|kelly|frogswater|starlet/.test(r))return"gellhorn";
- if(/ambrosia/.test(r))return"ambrosia";
- if(/mount kalaga|lummox|grayson|millport|bonanza|hyde|moreau|tallaloko/.test(r))return"kalaga";
- if(/belville|waning sands|leonard|evergreen|lake leonida/.test(r))return"leonard";
- if(/grassrivers|hamlet|watson|capri|mariana|pelican/.test(r))return"grass";
- return p.y>76?"keys":p.x>60&&p.y>38?"vice":p.y<26?"kalaga":p.x<38?"gellhorn":"grass";}
+function coordinateFallback(p){return p.y>76?"keys":p.y<26?"kalaga":p.x>60&&p.y>38?"vice":p.x<38?"gellhorn":"grass";}
+function inferCoordinateRegions(points){
+ const refs=points.map(p=>({p,code:regionCodes.get(p.region)})).filter(x=>x.code);
+ const result=new Map(),k=3;
+ for(const p of points){
+  const nearest=[];
+  for(const q of refs){
+   if(q.p.id===p.id)continue;
+   const dx=Number(q.p.x)-Number(p.x),dy=Number(q.p.y)-Number(p.y),d=dx*dx+dy*dy;
+   let i=0;while(i<nearest.length&&nearest[i].d<=d)i++;
+   if(i<k){nearest.splice(i,0,{code:q.code,d});if(nearest.length>k)nearest.pop();}
+  }
+  const scores=new Map();
+  for(const n of nearest)scores.set(n.code,(scores.get(n.code)||0)+1/(Math.sqrt(n.d)+.05));
+  const winner=[...scores].sort((a,b)=>b[1]-a[1])[0]?.[0];
+  if(winner)result.set(p.id,winner);
+ }
+ return result;
+}
+function regionOf(p){return coordinateRegionById.get(p.id)||coordinateFallback(p)}
+function regionLabel(p){return regionNames[regionOf(p)]||p.region}
 const sectorBounds={vice:[58,38,92,62],keys:[22,74,66,92],gellhorn:[14,26,44,52],ambrosia:[40,30,60,48],kalaga:[28,6,76,30],grass:[26,52,68,78],leonard:[56,20,92,42],"":[14,6,92,92]};
 function sectorOf(p,rf){const b=sectorBounds[rf||regionOf(p)]||sectorBounds[""];const cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2;const dx=(p.x-cx)/((b[2]-b[0])/2),dy=(p.y-cy)/((b[3]-b[1])/2);
  if(Math.abs(dx)<0.34&&Math.abs(dy)<0.34)return"centro";
@@ -45,7 +60,7 @@ function render(){updateProgress();
    markers.push(L.marker(latlng(p),{icon,title:p.name}).on("click",()=>select(p)));
   }
   const b=document.createElement("button");b.className="card"+(selectedIds.has(p.id)?" picked":"")+(visited.has(p.id)?" visited":"");b.dataset.id=p.id;
-  b.innerHTML=`${selectedIds.has(p.id)?"☑":"☐"} ${i+1}. ${p.name}<small>${labels[p.category]} · ${p.region}${visited.has(p.id)?" · visitado":""}</small>`;
+  b.innerHTML=`${selectedIds.has(p.id)?"☑":"☐"} ${i+1}. ${p.name}<small>${labels[p.category]} · ${regionLabel(p)}${visited.has(p.id)?" · visitado":""}</small>`;
   frag.appendChild(b);
  });
  layer.addLayers(markers);
@@ -63,7 +78,7 @@ function select(p){
  selected=p;
  document.getElementById("detailTitle").textContent=p.name;
  document.getElementById("detailMeta").innerHTML=`<span class="badge">${labels[p.category]}</span><span class="badge">${p.confidence==="confirmado"?"Confirmado":"Especulação"}</span>`;
- document.getElementById("detailRegion").textContent=p.region;
+ document.getElementById("detailRegion").textContent=regionLabel(p);
  document.getElementById("detailText").textContent=p.description;
  document.getElementById("detailSource").innerHTML=p.sourceUrl?`<a href="${p.sourceUrl}" target="_blank" rel="noopener">Fonte</a>`:"";
  const btn=document.getElementById("visitedBtn");btn.hidden=false;document.getElementById("shareBtn").hidden=false;const ph=document.getElementById("detailPhoto");if(p.photo){ph.src=p.photo;ph.hidden=false}else ph.hidden=true;document.getElementById("detailSource").innerHTML+=(p.photo?(p.photoScope==="regiao"?" · Foto de referência da região":" · Foto do ponto"):"")+(p.photoCredit?` · Foto: ${p.photoCredit}`:"");history.replaceState(null,"","#ponto="+p.id);
@@ -79,7 +94,7 @@ document.getElementById("sectorFilter").addEventListener("change",()=>{selectedI
 document.getElementById("regionFilter").addEventListener("change",e=>{selectedIds.clear();clearDetail();render();const b=sectorBounds[e.target.value];
  if(!e.target.value){map.fitBounds([[300,300],[760,760]]);return;}
  map.fitBounds([latlng({x:b[0],y:b[3]}),latlng({x:b[2],y:b[1]})]);});
-fetch("https://maurojunges.github.io/mapa-gta-6/points.json?v=3638semregiao").then(r=>r.json()).then(d=>{POINTS=d;POINTS.forEach(p=>p._search=norm(p.name+" "+p.region+" "+labels[p.category]+" "+p.description));render();const m=location.hash.match(/ponto=([^&]+)/);if(m){const p=POINTS.find(x=>String(x.id)===decodeURIComponent(m[1]));if(p){selectedIds.add(p.id);select(p);render();map.setView(latlng(p),3);}}
+fetch("https://maurojunges.github.io/mapa-gta-6/points.json?v=pins-fotos-28").then(r=>r.json()).then(d=>{POINTS=d;coordinateRegionById=inferCoordinateRegions(POINTS);POINTS.forEach(p=>p._search=norm(p.name+" "+regionLabel(p)+" "+labels[p.category]+" "+p.description));render();const m=location.hash.match(/ponto=([^&]+)/);if(m){const p=POINTS.find(x=>String(x.id)===decodeURIComponent(m[1]));if(p){selectedIds.add(p.id);select(p);render();map.setView(latlng(p),3);}}
 });
 
 document.getElementById('shareBtn').addEventListener('click',async()=>{if(!selected)return;const url=location.origin+location.pathname+'#ponto='+encodeURIComponent(selected.id);if(navigator.share)await navigator.share({title:selected.name,url});else{await navigator.clipboard.writeText(url);alert('Link copiado: '+url)}});
