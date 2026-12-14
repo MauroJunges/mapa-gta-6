@@ -17,7 +17,7 @@ let ptsText = (await get("points.json")).text;
 if (!ptsText.trimStart().startsWith("[")) // Vercel busca os pontos do GitHub Pages
   ptsText = await (await fetch("https://maurojunges.github.io/mapa-gta-6/points.json")).text();
 const pts = JSON.parse(ptsText);
-check("2933 pontos", pts.length === 2933);
+check("3638 pontos", pts.length === 3638);
 check("carro da Barbie presente", pts.some(p => p.name.includes("Barbie")));
 check("todas as missões com passo a passo", pts.filter(p=>p.category==="missoes").every(p=>p.description.includes("\n1.")));
 check("Billy no Thrillbilly Mud Club", pts.some(p=>p.id===149&&p.x===43&&p.y===57.5));
