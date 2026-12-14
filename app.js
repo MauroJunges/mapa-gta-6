@@ -45,7 +45,6 @@ function render(){
   b.innerHTML=`${selectedIds.has(p.id)?"☑":"☐"} ${i+1}. ${p.name}<small>${labels[p.category]} · ${p.region}${visited.has(p.id)?" · visitado":""}</small>`;
   b.addEventListener("click",()=>{selectedIds.has(p.id)?selectedIds.delete(p.id):selectedIds.add(p.id);select(p);render();});list.appendChild(b);
  });
- if(all.length&&(!selected||!all.some(p=>p.id===selected.id)))select(all[0]);
  if(!all.length)list.innerHTML='<p class="muted">Nenhum ponto encontrado.</p>';
 }
 function select(p){
@@ -68,4 +67,4 @@ document.getElementById("sectorFilter").addEventListener("change",render);
 document.getElementById("regionFilter").addEventListener("change",e=>{render();const b=sectorBounds[e.target.value];
  if(!e.target.value){map.fitBounds(bounds);setTimeout(()=>{map.invalidateSize();map.fitBounds(bounds);},300);return;}
  map.fitBounds([[(100-b[3])/100*H,b[0]/100*W],[(100-b[1])/100*H,b[2]/100*W]]);});
-fetch("points.json").then(r=>r.json()).then(d=>{POINTS=d;render();if(POINTS[0])select(POINTS[0]);});
+fetch("points.json").then(r=>r.json()).then(d=>{POINTS=d;render();});
