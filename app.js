@@ -21,7 +21,7 @@ const map=L.map("map",{crs:L.CRS.Simple,minZoom:-2,maxZoom:4,zoomSnap:.25,attrib
 const bounds=[[0,0],[H,W]];
 L.imageOverlay("https://mygta.co/_astro/leonida-map.DlwuCr0X_ZIKUkx.webp",bounds).addTo(map);
 map.fitBounds(bounds);setTimeout(()=>{map.invalidateSize();map.fitBounds(bounds);},300);
-const layer=L.layerGroup().addTo(map);
+const layer=L.markerClusterGroup({maxClusterRadius:55,showCoverageOnHover:false,iconCreateFunction:c=>L.divIcon({className:"",html:`<div class="clusterpin">${c.getChildCount()}</div>`,iconSize:[34,34],iconAnchor:[17,17]})}).addTo(map);
 function latlng(p){return[(100-p.y)/100*H,p.x/100*W]}
 function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
 function visible(){
