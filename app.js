@@ -43,10 +43,11 @@ function render(){
   }
   const b=document.createElement("button");b.className="card"+(selectedIds.has(p.id)?" picked":"");
   b.innerHTML=`${selectedIds.has(p.id)?"☑":"☐"} ${i+1}. ${p.name}<small>${labels[p.category]} · ${p.region}${visited.has(p.id)?" · visitado":""}</small>`;
-  b.addEventListener("click",()=>{selectedIds.has(p.id)?selectedIds.delete(p.id):selectedIds.add(p.id);select(p);render();});list.appendChild(b);
+  b.addEventListener("click",()=>{if(selectedIds.has(p.id)){selectedIds.delete(p.id);clearDetail();}else{selectedIds.add(p.id);select(p);}render();});list.appendChild(b);
  });
  if(!all.length)list.innerHTML='<p class="muted">Nenhum ponto encontrado.</p>';
 }
+function clearDetail(){selected=null;document.getElementById("detailTitle").textContent="Selecione um ponto";document.getElementById("detailMeta").innerHTML="";document.getElementById("detailRegion").textContent="";document.getElementById("detailText").textContent="Os pontos marcados aparecem no mapa e na lista abaixo.";document.getElementById("detailSource").innerHTML="";document.getElementById("visitedBtn").hidden=true;}
 function select(p){
  selected=p;
  document.getElementById("detailTitle").textContent=p.name;
@@ -58,7 +59,7 @@ function select(p){
  btn.textContent=visited.has(p.id)?"Marcar como não visitado":"Marcar como visitado";
 }
 document.getElementById("visitedBtn").addEventListener("click",()=>{if(!selected)return;visited.has(selected.id)?visited.delete(selected.id):visited.add(selected.id);saveVisited();render();select(selected);});
-document.getElementById("showAllBtn").addEventListener("click",()=>{selectedIds.clear();render();});
+document.getElementById("showAllBtn").addEventListener("click",()=>{selectedIds.clear();clearDetail();render();});
 const searchEl=document.getElementById("search"),clearBtn=document.getElementById("clearSearch");
 searchEl.addEventListener("input",()=>{clearBtn.hidden=!searchEl.value;render();});
 clearBtn.addEventListener("click",()=>{searchEl.value="";clearBtn.hidden=true;render();searchEl.focus();});
