@@ -22,7 +22,7 @@ const bounds=[[0,0],[1024,1024]];
 const Tiles=L.TileLayer.extend({getTileUrl(c){return `tiles/${c.z}/${c.z},${c.y},${c.x}.jpg`;}});
 new Tiles("",{tileSize:256,bounds,noWrap:true,maxNativeZoom:3,errorTileUrl:"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"}).addTo(map);
 map.fitBounds([[300,300],[760,760]]);setTimeout(()=>{map.invalidateSize();map.fitBounds([[300,300],[760,760]]);},300);
-const layer=L.markerClusterGroup({maxClusterRadius:55,showCoverageOnHover:false,iconCreateFunction:c=>L.divIcon({className:"",html:`<div class="clusterpin">${c.getChildCount()}</div>`,iconSize:[34,34],iconAnchor:[17,17]})}).addTo(map);
+const layer=L.markerClusterGroup({maxClusterRadius:55,spiderfyOnMaxZoom:true,zoomToBoundsOnClick:true,spiderLegPolylineOptions:{weight:1.5,color:"#ff4fa3",opacity:.7},showCoverageOnHover:false,iconCreateFunction:c=>L.divIcon({className:"",html:`<div class="clusterpin">${c.getChildCount()}</div>`,iconSize:[34,34],iconAnchor:[17,17]})}).addTo(map);
 function latlng(p){const gx=(p.x-52)*210,gy=(52-p.y)*210;return[(gy+16384)/32,(gx+16384)/32]}
 function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
 function visible(){
