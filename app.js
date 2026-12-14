@@ -23,17 +23,18 @@ L.imageOverlay("https://mygta.co/_astro/leonida-map.DlwuCr0X_ZIKUkx.webp",bounds
 map.fitBounds(bounds);
 const layer=L.layerGroup().addTo(map);
 function latlng(p){return[(100-p.y)/100*H,p.x/100*W]}
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
 function visible(){
- const q=document.getElementById("search").value.toLowerCase();
+ const q=norm(document.getElementById("search").value.trim());
  const f=document.getElementById("filter").value;
  const rf=document.getElementById("regionFilter").value;
  const sf=document.getElementById("sectorFilter").value;
- return POINTS.filter(p=>(!f||p.category===f)&&(!rf||regionOf(p)===rf)&&(!sf||sectorOf(p,rf)===sf)&&(!q||(p.name+" "+p.region+" "+labels[p.category]).toLowerCase().includes(q)));
+ return POINTS.filter(p=>(!f||p.category===f)&&(!rf||regionOf(p)===rf)&&(!sf||sectorOf(p,rf)===sf)&&(!q||q.split(/\s+/).every(w=>norm(p.name+" "+p.region+" "+labels[p.category]+" "+p.description).includes(w))));
 }
 function render(){
  layer.clearLayers();
  const list=document.getElementById("list");list.innerHTML="";
- const all=visible();
+ const all=visible();document.getElementById("resultCount").textContent=all.length+" ponto(s) encontrado(s)";
  document.getElementById("selCount").textContent=selectedIds.size?selectedIds.size+" selecionado(s): só eles aparecem no mapa.":"Nenhum selecionado: mostrando todos. Toque nos números da lista para marcar só alguns.";
  all.forEach((p,i)=>{
   if(!selectedIds.size||selectedIds.has(p.id)){
@@ -58,7 +59,9 @@ function select(p){
 }
 document.getElementById("visitedBtn").addEventListener("click",()=>{if(!selected)return;visited.has(selected.id)?visited.delete(selected.id):visited.add(selected.id);saveVisited();render();select(selected);});
 document.getElementById("showAllBtn").addEventListener("click",()=>{selectedIds.clear();render();});
-document.getElementById("search").addEventListener("input",render);
+const searchEl=document.getElementById("search"),clearBtn=document.getElementById("clearSearch");
+searchEl.addEventListener("input",()=>{clearBtn.hidden=!searchEl.value;render();});
+clearBtn.addEventListener("click",()=>{searchEl.value="";clearBtn.hidden=true;render();searchEl.focus();});
 document.getElementById("filter").addEventListener("change",render);
 document.getElementById("sectorFilter").addEventListener("change",render);
 document.getElementById("regionFilter").addEventListener("change",e=>{render();const b=sectorBounds[e.target.value];
