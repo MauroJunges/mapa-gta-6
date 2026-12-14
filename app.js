@@ -1,5 +1,5 @@
 let POINTS=[];
-const labels={missoes:"Missões",armas:"Armas",carros:"Carros",coletaveis:"Coletáveis",lugares:"Lugares",segredos:"Segredos",dinheiro:"Dinheiro",lojas:"Lojas e serviços",corridas:"Corridas",acrobacias:"Acrobacias",atividades:"Atividades",aeroportos:"Aeroportos",casas:"Casas seguras e garagens"};
+const labels={missoes:"Missões",armas:"Armas",carros:"Carros",coletaveis:"Coletáveis",lugares:"Lugares",segredos:"Segredos",dinheiro:"Dinheiro",lojas:"Lojas e serviços",corridas:"Corridas",acrobacias:"Acrobacias",golfe:"Golfe",basquete:"Basquete",videogames:"Videogames",sinuca:"Sinuca",pesca:"Pesca",caca:"Caça e animais",academia:"Academia",tiro:"Estandes de tiro",gangues:"Operações de gangue",aeroportos:"Aeroportos",casas:"Casas seguras e garagens"};
 let selected=null;const selectedIds=new Set();
 const visited=new Set(JSON.parse(localStorage.getItem("mapa-gta6-visited")||"[]"));
 function saveVisited(){localStorage.setItem("mapa-gta6-visited",JSON.stringify([...visited]))}
