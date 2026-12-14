@@ -38,7 +38,7 @@ function render(){updateProgress();
  const list=document.getElementById("list");
  const all=visible();document.getElementById("resultCount").textContent=all.length+" ponto(s) encontrado(s)";
  document.getElementById("selCount").textContent=selectedIds.size?selectedIds.size+" selecionado(s): só eles aparecem no mapa.":"Nenhum selecionado: mostrando todos. Toque nos números da lista para marcar só alguns.";
- const markers=[],frag=document.createDocumentFragment();const shown=all.slice(0,300);
+ const markers=[],frag=document.createDocumentFragment();const shown=all.slice(0,window.__limit||300);
  shown.forEach((p,i)=>{
   if(!selectedIds.size||selectedIds.has(p.id)){
    const icon=L.divIcon({className:"",html:`<div class="pinbtn${visited.has(p.id)?" visited":""}">${i+1}</div>`,iconSize:[19,19],iconAnchor:[10,10]});
@@ -50,7 +50,7 @@ function render(){updateProgress();
  });
  layer.addLayers(markers);
  list.replaceChildren(frag);
- if(all.length>300){const m=document.createElement("p");m.className="muted";m.textContent="Mostrando os primeiros 300 de "+all.length+". Refine a busca ou os filtros.";frag.appendChild(m);list.replaceChildren(frag);}
+ if(all.length>300){const m=document.createElement("p");m.className="muted";m.innerHTML="Mostrando "+shown.length+" de "+all.length+'. <button type="button" id="moreBtn">Mostrar mais</button>';setTimeout(()=>{const b=document.getElementById("moreBtn");if(b)b.onclick=()=>{window.__limit=(window.__limit||300)+300;render();};},0);frag.appendChild(m);list.replaceChildren(frag);}
  if(!all.length)list.innerHTML='<p class="muted">Nenhum ponto encontrado.</p>';
 }
 document.getElementById("list").addEventListener("click",e=>{
