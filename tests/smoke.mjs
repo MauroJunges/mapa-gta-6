@@ -13,7 +13,7 @@ const css = await get("styles.css");
 check("CSS com altura garantida do mapa", css.text.includes("min-height:520px"));
 const js = await get("app.js");
 check("JS com busca sem acento", js.text.includes("normalize"));
-const pts=(await Promise.all(Array.from({length:80},async(_,i)=>JSON.parse((await get("points/"+String(i).padStart(2,"0")+".json")).text)))).flat();
+const pts=JSON.parse((await (await fetch("https://maurojunges.github.io/mapa-gta-6/points.json")).text()));
 check("3638 pontos", pts.length === 3638);
 check("carro da Barbie presente", pts.some(p => p.name.includes("Barbie")));
 check("todas as missões com passo a passo", pts.filter(p=>p.category==="missoes").every(p=>p.description.includes("\n1.")));
