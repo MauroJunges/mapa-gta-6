@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mapa GTA 6 — Leonida</title>
 <meta name="description" content="Mapa interativo de GTA 6 em clima de Natal anime, com missões, itens e lugares de Leonida.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -39,13 +40,7 @@
 </div>
 </header>
 <main>
-<section class="mapwrap" aria-label="Mapa completo de Leonida">
-<div class="zoombar"><button type="button" id="zoomIn">+</button><button type="button" id="zoomOut" class="secondary">−</button><button type="button" id="zoomReset" class="secondary">Mapa inteiro</button></div>
-<div class="mapinner" id="mapInner">
-<img src="https://mygta.co/_astro/leonida-map.DlwuCr0X_ZIKUkx.webp" alt="Mapa oficial completo do estado de Leonida, com Vice City, Port Gellhorn, Ambrosia, Mount Kalaga, Grassrivers e Leonida Keys">
-<div id="pins"></div>
-</div>
-</section>
+<section class="mapwrap" aria-label="Mapa completo de Leonida"><div id="map"></div></section>
 <aside class="panel">
 <h2 id="detailTitle">Selecione um ponto</h2>
 <div id="detailMeta"></div>
@@ -57,6 +52,7 @@
 </aside>
 </main>
 <footer>Mapa oficial de Leonida © Rockstar Games, usado como referência em site de fã não oficial. Posições dos pinos aproximadas. · <a href="privacidade.html">Privacidade</a></footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="app.js" defer></script>
 <div class="garland"></div><div class="snow" id="snow"></div><div class="mascot" title="Feliz Natal!">🎅</div><script src="snow.js" defer></script></body>
 </html>

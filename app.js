@@ -1,5 +1,4 @@
 let POINTS=[];
-
 const labels={missoes:"Missões",armas:"Armas",carros:"Carros",coletaveis:"Coletáveis",lugares:"Lugares",segredos:"Segredos",dinheiro:"Dinheiro",lojas:"Lojas e serviços",outro:"Outro"};
 let selected=null;const selectedIds=new Set();
 const visited=new Set(JSON.parse(localStorage.getItem("mapa-gta6-visited")||"[]"));
@@ -17,6 +16,13 @@ const sectorBounds={vice:[58,38,92,62],keys:[22,74,66,92],gellhorn:[14,26,44,52]
 function sectorOf(p,rf){const b=sectorBounds[rf||regionOf(p)]||sectorBounds[""];const cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2;const dx=(p.x-cx)/((b[2]-b[0])/2),dy=(p.y-cy)/((b[3]-b[1])/2);
  if(Math.abs(dx)<0.34&&Math.abs(dy)<0.34)return"centro";
  return Math.abs(dy)>=Math.abs(dx)?(dy<0?"norte":"sul"):(dx<0?"oeste":"leste");}
+const W=2805,H=3840;
+const map=L.map("map",{crs:L.CRS.Simple,minZoom:-2,maxZoom:4,zoomSnap:.25,attributionControl:false});
+const bounds=[[0,0],[H,W]];
+L.imageOverlay("https://mygta.co/_astro/leonida-map.DlwuCr0X_ZIKUkx.webp",bounds).addTo(map);
+map.fitBounds(bounds);
+const layer=L.layerGroup().addTo(map);
+function latlng(p){return[(100-p.y)/100*H,p.x/100*W]}
 function visible(){
  const q=document.getElementById("search").value.toLowerCase();
  const f=document.getElementById("filter").value;
@@ -25,17 +31,15 @@ function visible(){
  return POINTS.filter(p=>(!f||p.category===f)&&(!rf||regionOf(p)===rf)&&(!sf||sectorOf(p,rf)===sf)&&(!q||(p.name+" "+p.region+" "+labels[p.category]).toLowerCase().includes(q)));
 }
 function render(){
- const pins=document.getElementById("pins");pins.innerHTML="";
+ layer.clearLayers();
  const list=document.getElementById("list");list.innerHTML="";
  const all=visible();
  document.getElementById("selCount").textContent=selectedIds.size?selectedIds.size+" selecionado(s): só eles aparecem no mapa.":"Nenhum selecionado: mostrando todos. Toque nos números da lista para marcar só alguns.";
  all.forEach((p,i)=>{
-  const showPin=!selectedIds.size||selectedIds.has(p.id);
-  const g=document.createElement("button");
-  g.type="button";g.className="pinbtn"+(visited.has(p.id)?" visited":"");
-  g.style.left=p.x+"%";g.style.top=p.y+"%";g.title=p.name;
-  g.innerHTML=`<span>${i+1}</span>`;
-  g.addEventListener("click",()=>select(p));if(showPin)pins.appendChild(g);
+  if(!selectedIds.size||selectedIds.has(p.id)){
+   const icon=L.divIcon({className:"",html:`<div class="pinbtn${visited.has(p.id)?" visited":""}">${i+1}</div>`,iconSize:[24,24],iconAnchor:[12,12]});
+   L.marker(latlng(p),{icon,title:p.name}).on("click",()=>select(p)).addTo(layer);
+  }
   const b=document.createElement("button");b.className="card"+(selectedIds.has(p.id)?" picked":"");
   b.innerHTML=`${selectedIds.has(p.id)?"☑":"☐"} ${i+1}. ${p.name}<small>${labels[p.category]} · ${p.region}${visited.has(p.id)?" · visitado":""}</small>`;
   b.addEventListener("click",()=>{selectedIds.has(p.id)?selectedIds.delete(p.id):selectedIds.add(p.id);select(p);render();});list.appendChild(b);
@@ -52,32 +56,12 @@ function select(p){
  const btn=document.getElementById("visitedBtn");btn.hidden=false;
  btn.textContent=visited.has(p.id)?"Marcar como não visitado":"Marcar como visitado";
 }
-document.getElementById("visitedBtn").addEventListener("click",()=>{
- if(!selected)return;
- visited.has(selected.id)?visited.delete(selected.id):visited.add(selected.id);
- saveVisited();render();select(selected);
-});
+document.getElementById("visitedBtn").addEventListener("click",()=>{if(!selected)return;visited.has(selected.id)?visited.delete(selected.id):visited.add(selected.id);saveVisited();render();select(selected);});
 document.getElementById("showAllBtn").addEventListener("click",()=>{selectedIds.clear();render();});
 document.getElementById("search").addEventListener("input",render);
 document.getElementById("filter").addEventListener("change",render);
 document.getElementById("sectorFilter").addEventListener("change",render);
-const regionBounds={vice:[58,38,92,62],keys:[22,74,66,92],gellhorn:[14,26,44,52],ambrosia:[40,30,60,48],kalaga:[28,6,76,30],grass:[26,52,68,78],leonard:[56,20,92,42]};
-document.getElementById("regionFilter").addEventListener("change",e=>{render();const b=regionBounds[e.target.value];
- if(!b){setZoom(1);mapWrap.scrollTo(0,0);return;}
- const w=mapWrap.clientWidth,h=mapWrap.clientHeight;const baseW=mapInner.offsetWidth/zoom;const baseH=mapInner.offsetHeight/zoom;
- const z=Math.max(1,Math.min(8,Math.min(w/(baseW*(b[2]-b[0])/100),h/(baseH*(b[3]-b[1])/100))));
- setZoom(z);mapWrap.scrollLeft=baseW*z*b[0]/100;mapWrap.scrollTop=baseH*z*b[1]/100;});
-let zoom=1;const mapInner=document.getElementById("mapInner");const mapWrap=mapInner.parentElement;
-function setZoom(z,cx,cy){const old=zoom;zoom=Math.min(20,Math.max(1,z));mapInner.style.width=(zoom*100)+"%";mapInner.style.setProperty("--zoom",zoom);
- if(cx!==undefined){const r=mapWrap.getBoundingClientRect();const px=(mapWrap.scrollLeft+cx-r.left)/old;const py=(mapWrap.scrollTop+cy-r.top)/old;mapWrap.scrollLeft=px*zoom-(cx-r.left);mapWrap.scrollTop=py*zoom-(cy-r.top);}}
-document.getElementById("zoomIn").addEventListener("click",()=>setZoom(zoom*1.4));
-document.getElementById("zoomOut").addEventListener("click",()=>setZoom(zoom/1.4));
-document.getElementById("zoomReset").addEventListener("click",()=>setZoom(1));
-let pinch=null;
-mapWrap.addEventListener("touchstart",e=>{if(e.touches.length===2){pinch={d:Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY),z:zoom};}},{passive:true});
-mapWrap.addEventListener("touchmove",e=>{if(pinch&&e.touches.length===2){e.preventDefault();const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);setZoom(pinch.z*d/pinch.d,(e.touches[0].clientX+e.touches[1].clientX)/2,(e.touches[0].clientY+e.touches[1].clientY)/2);}},{passive:false});
-mapWrap.addEventListener("touchend",e=>{if(e.touches.length<2)pinch=null;});
-mapWrap.addEventListener("wheel",e=>{if(e.ctrlKey){e.preventDefault();setZoom(zoom*(e.deltaY<0?1.15:0.87),e.clientX,e.clientY);}},{passive:false});
-
-
+document.getElementById("regionFilter").addEventListener("change",e=>{render();const b=sectorBounds[e.target.value];
+ if(!e.target.value){map.fitBounds(bounds);return;}
+ map.fitBounds([[(100-b[3])/100*H,b[0]/100*W],[(100-b[1])/100*H,b[2]/100*W]]);});
 fetch("points.json").then(r=>r.json()).then(d=>{POINTS=d;render();if(POINTS[0])select(POINTS[0]);});
