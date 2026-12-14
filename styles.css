@@ -1,0 +1,84 @@
+
+:root{--bg:#0b1020;--panel:#141b33;--panel2:#1a2342;--text:#f4f6ff;--muted:#aab4d6;--accent:#ff4fa3;--accent2:#ffb347;--border:#2a3560}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(1200px 700px at 80% -10%,#2a1b4d,transparent),var(--bg);color:var(--text)}
+header{padding:20px 16px 8px;max-width:1200px;margin:auto}
+h1{margin:0;font-size:clamp(28px,5vw,44px);letter-spacing:.5px}h1 span{color:var(--accent)}
+.sub{color:var(--muted);margin:6px 0 14px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+input,select{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:15px}
+input{flex:1;min-width:180px}
+main{max-width:1200px;margin:auto;padding:0 16px 28px;display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:900px){main{grid-template-columns:2fr 1fr}}
+.mapwrap{background:#19a7c4;border:1px solid var(--border);border-radius:16px;overflow:auto;position:relative;max-height:78vh}.mapinner{position:relative;width:100%;min-width:100%}.mapinner img{display:block;width:100%;height:auto}.zoombar{position:sticky;top:10px;left:10px;z-index:5;display:flex;gap:6px;padding:10px}.zoombar button{padding:8px 12px}.pinbtn{position:absolute;transform:translate(-50%,-100%);width:34px;height:34px;border-radius:50% 50% 50% 0;rotate:-45deg;background:var(--accent);border:2px solid #fff;color:#fff;font-weight:800;display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.45);z-index:4}.pinbtn span{rotate:45deg}.pinbtn.visited{background:#35c759}
+svg{display:block;width:100%;height:auto}
+.land{fill:#1f7a4d;stroke:#8fe3b0;stroke-width:2}
+.land2{fill:#2a9d63}
+.water-label{fill:#7fb6e8;font-size:15px;font-style:italic}
+.region{fill:#fff;font-weight:700;font-size:17px;text-shadow:0 1px 3px #000}
+.city{fill:#ffe9a8;font-size:13px;font-weight:600}
+.pin{cursor:pointer}
+.pin circle{fill:var(--accent);stroke:#fff;stroke-width:2}
+.pin text{fill:#fff;font-size:12px;font-weight:800;text-anchor:middle;pointer-events:none}
+.pin.visited circle{fill:#35c759}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px}
+.panel h2{margin:0 0 8px;font-size:20px}
+.badge{display:inline-block;background:var(--panel2);border:1px solid var(--border);color:var(--accent2);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin-right:6px}
+.muted{color:var(--muted)}a{color:#7fd0ff}
+button{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer}
+button.secondary{background:var(--panel2);border:1px solid var(--border)}
+.list{display:grid;gap:8px;margin-top:12px}
+.card{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;cursor:pointer;text-align:left;color:var(--text);font-weight:600}
+.card small{display:block;color:var(--muted);font-weight:400;margin-top:2px}
+footer{max-width:1200px;margin:auto;padding:0 16px 24px;color:var(--muted);font-size:13px}
+
+/* Natal anime kawaii */
+:root{--bg:#2a1030;--panel:#fff5f8;--panel2:#ffe8f1;--text:#5b2140;--muted:#9a5b7d;--accent:#ff5d8f;--accent2:#ffb3c9;--border:#ffc2d6}
+body{background:linear-gradient(180deg,#3b1748 0%,#6d1f4d 45%,#a62b5a 100%);color:#fff;font-family:"Comic Sans MS","Chalkboard SE",system-ui,sans-serif;overflow-x:hidden}
+h1{color:#fff;text-shadow:0 3px 0 #ff5d8f,0 6px 18px rgba(0,0,0,.35)}
+h1 span{color:#ffd6e7}
+h1::before{content:"🎄 "}
+h1::after{content:" ✨"}
+.sub{color:#ffe3ef}
+input,select,button{border-radius:999px!important;border:2px solid #ffc2d6!important;background:#fff5f8!important;color:#5b2140!important;box-shadow:0 4px 0 #ff9fbe}
+button{cursor:pointer;font-weight:700}
+.card{background:linear-gradient(180deg,#ffffff,#fff0f6)!important;color:#5b2140!important;border:2px solid #ffc2d6!important;border-radius:20px!important;box-shadow:0 6px 0 rgba(255,93,143,.35)}
+.card:hover{transform:translateY(-2px) rotate(-.4deg)}
+.mapwrap{border:4px solid #fff!important;border-radius:28px!important;box-shadow:0 0 0 4px #ff8fb5,0 18px 40px rgba(0,0,0,.35)}
+.pinbtn{background:radial-gradient(circle at 35% 30%,#fff 0 18%,#ff5d8f 20% 100%)!important;border:2px solid #fff!important;box-shadow:0 0 12px #ffb3c9,0 4px 10px rgba(0,0,0,.35)!important}
+.pinbtn.visited{background:radial-gradient(circle at 35% 30%,#fff 0 18%,#2fbf71 20% 100%)!important}
+.garland{position:fixed;top:0;left:0;right:0;height:34px;z-index:50;pointer-events:none;background:radial-gradient(circle at 12px 10px,#ffd166 0 5px,transparent 6px),radial-gradient(circle at 42px 18px,#ff5d8f 0 5px,transparent 6px),radial-gradient(circle at 72px 10px,#7bf1a8 0 5px,transparent 6px),radial-gradient(circle at 102px 18px,#8ecbff 0 5px,transparent 6px);background-size:120px 34px;filter:drop-shadow(0 0 6px rgba(255,209,102,.9))}
+.snow{position:fixed;inset:0;z-index:49;pointer-events:none;overflow:hidden}
+.flake{position:absolute;top:-4vh;color:#fff;text-shadow:0 0 8px #ffd6e7;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.mascot{position:fixed;right:14px;bottom:12px;z-index:51;font-size:44px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));animation:bob 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9px) rotate(4deg)}}
+footer{color:#ffe3ef!important}
+
+.pinbtn{width:22px!important;height:22px!important;font-size:11px!important;min-width:22px!important;min-height:22px!important;padding:0!important;flex:none!important}.mapwrap{touch-action:pan-x pan-y}
+#detail,#detail h2,#detail p{color:#5b2140!important}
+.chip{color:#a62b5a!important}
+.mapinner img{image-rendering:auto;max-width:none!important}
+
+/* Estilo mapa do jogo (pause menu) */
+.mapwrap{background:#0a2a4a!important}
+.mapinner img{filter:saturate(1.25) contrast(1.12) brightness(.94) hue-rotate(-10deg)}
+.mapinner::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(4,24,48,.45) 100%);mix-blend-mode:multiply}
+.pinbtn{background:#ff4fa3!important;color:#111!important;border:2px solid #111!important;box-shadow:0 0 0 2px #fff,0 4px 10px rgba(0,0,0,.5)!important}
+.pinbtn.visited{background:#111!important;color:#ff4fa3!important}
+.card.picked{outline:3px solid #ff4fa3;background:linear-gradient(180deg,#ffe3ef,#ffd6e7)!important}.selbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+
+.panel{background:#fff7fa!important;color:#4a1732!important}
+.panel h2,.panel #detailTitle{color:#4a1732!important;text-shadow:none!important}
+.panel p,.panel #detailText,.panel #detailRegion{color:#5b2140!important}
+.panel .muted{color:#8a4a6d!important}
+.badge{background:#ffe3ef!important;color:#a62b5a!important;border-color:#ff9fbe!important}
+.card{color:#4a1732!important}
+.card small{color:#8a4a6d!important}
+#detailText{white-space:pre-line;line-height:1.55}
+
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;900&display=swap');
+body{font-family:'Nunito',system-ui,sans-serif!important}
+h1,h2{font-family:'Baloo 2','Nunito',sans-serif!important}
+.card{transition:transform .15s ease,box-shadow .15s ease}
+.list{max-height:60vh;overflow:auto;padding-right:4px}
+.panel{box-shadow:0 18px 40px rgba(0,0,0,.25)}
