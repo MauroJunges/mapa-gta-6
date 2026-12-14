@@ -16,13 +16,13 @@ const sectorBounds={vice:[58,38,92,62],keys:[22,74,66,92],gellhorn:[14,26,44,52]
 function sectorOf(p,rf){const b=sectorBounds[rf||regionOf(p)]||sectorBounds[""];const cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2;const dx=(p.x-cx)/((b[2]-b[0])/2),dy=(p.y-cy)/((b[3]-b[1])/2);
  if(Math.abs(dx)<0.34&&Math.abs(dy)<0.34)return"centro";
  return Math.abs(dy)>=Math.abs(dx)?(dy<0?"norte":"sul"):(dx<0?"oeste":"leste");}
-const W=2805,H=3840;
-const map=L.map("map",{crs:L.CRS.Simple,minZoom:-2,maxZoom:1.5,zoomSnap:.25,attributionControl:false,gestureHandling:true,gestureHandlingOptions:{text:{touch:"Use dois dedos para mover o mapa",scroll:"Use Ctrl + rolagem para aproximar",scrollMac:"Use ⌘ + rolagem para aproximar"}}});
-const bounds=[[0,0],[H,W]];
-L.imageOverlay("https://mygta.co/_astro/leonida-map.DlwuCr0X_ZIKUkx.webp",bounds).addTo(map);
-map.fitBounds(bounds);setTimeout(()=>{map.invalidateSize();map.fitBounds(bounds);},300);
+const map=L.map("map",{crs:L.CRS.Simple,minZoom:0,maxZoom:6,zoomSnap:.25,attributionControl:false,gestureHandling:true,gestureHandlingOptions:{text:{touch:"Use dois dedos para mover o mapa",scroll:"Use Ctrl + rolagem para aproximar",scrollMac:"Use \u2318 + rolagem para aproximar"}}});
+const bounds=[[0,0],[1024,1024]];
+const Tiles=L.TileLayer.extend({getTileUrl(c){return `tiles/${c.z}/${c.z},${c.y},${c.x}.jpg`;}});
+new Tiles("",{tileSize:256,bounds,noWrap:true,maxNativeZoom:3,errorTileUrl:"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"}).addTo(map);
+map.fitBounds([[300,300],[760,760]]);setTimeout(()=>{map.invalidateSize();map.fitBounds([[300,300],[760,760]]);},300);
 const layer=L.markerClusterGroup({maxClusterRadius:55,showCoverageOnHover:false,iconCreateFunction:c=>L.divIcon({className:"",html:`<div class="clusterpin">${c.getChildCount()}</div>`,iconSize:[34,34],iconAnchor:[17,17]})}).addTo(map);
-function latlng(p){return[(100-p.y)/100*H,p.x/100*W]}
+function latlng(p){const gx=(p.x-55)*190,gy=(55-p.y)*200;return[(gy+16384)/32,(gx+16384)/32]}
 function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
 function visible(){
  const q=norm(document.getElementById("search").value.trim());
@@ -66,6 +66,6 @@ clearBtn.addEventListener("click",()=>{searchEl.value="";clearBtn.hidden=true;re
 document.getElementById("filter").addEventListener("change",render);
 document.getElementById("sectorFilter").addEventListener("change",render);
 document.getElementById("regionFilter").addEventListener("change",e=>{render();const b=sectorBounds[e.target.value];
- if(!e.target.value){map.fitBounds(bounds);setTimeout(()=>{map.invalidateSize();map.fitBounds(bounds);},300);return;}
- map.fitBounds([[(100-b[3])/100*H,b[0]/100*W],[(100-b[1])/100*H,b[2]/100*W]]);});
-fetch("points.json").then(r=>r.json()).then(d=>{POINTS=d;render();});
+ if(!e.target.value){map.fitBounds([[300,300],[760,760]]);return;}
+ map.fitBounds([latlng({x:b[0],y:b[3]}),latlng({x:b[2],y:b[1]})]);});
+fetch("https://maurojunges.github.io/mapa-gta-6/points.json").then(r=>r.json()).then(d=>{POINTS=d;render();});
