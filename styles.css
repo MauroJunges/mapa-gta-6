@@ -134,3 +134,5 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 
 /* lista longa: navegador pula o desenho dos cards fora da tela */
 .card{content-visibility:auto;contain-intrinsic-size:auto 58px}
+
+.progressbar{height:12px;background:#ffffff55;border-radius:999px;overflow:hidden}.progressbar i{display:block;height:100%;background:#ff4fa3;width:0}

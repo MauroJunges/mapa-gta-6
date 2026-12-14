@@ -1,3 +1,4 @@
+function chapterOf(p){const t=(p.description+' '+p.region).toLowerCase();const m=t.match(/cap[ií]tulo\s*([1-9])/);return m?Number(m[1]):1}
 let POINTS=[];
 const labels={missoes:"Missões",armas:"Armas",carros:"Carros",coletaveis:"Coletáveis",lugares:"Lugares",segredos:"Segredos",dinheiro:"Dinheiro",lojas:"Lojas e serviços",corridas:"Corridas",acrobacias:"Acrobacias",golfe:"Golfe",basquete:"Basquete",videogames:"Videogames",sinuca:"Sinuca",pesca:"Pesca",caca:"Caça e animais",academia:"Academia",tiro:"Estandes de tiro",gangues:"Operações de gangue",aeroportos:"Aeroportos",casas:"Casas seguras e garagens"};
 let selected=null;const selectedIds=new Set();
@@ -28,11 +29,11 @@ function visible(){
  const q=norm(document.getElementById("search").value.trim());
  const f=document.getElementById("filter").value;
  const rf=document.getElementById("regionFilter").value;
- const sf=document.getElementById("sectorFilter").value;
+ const sf=document.getElementById("sectorFilter").value;const ch=document.getElementById("chapterFilter").value;
  const words=q?q.split(/\s+/):[];
- return POINTS.filter(p=>(!f||p.category===f)&&(!rf||regionOf(p)===rf)&&(!sf||sectorOf(p,rf)===sf)&&words.every(w=>p._search.includes(w)));
+ return POINTS.filter(p=>(!f||p.category===f)&&(!rf||regionOf(p)===rf)&&(!sf||sectorOf(p,rf)===sf)&&(!ch||chapterOf(p)<=Number(ch))&&words.every(w=>p._search.includes(w)));
 }
-function render(){
+function render(){updateProgress();
  layer.clearLayers();
  const list=document.getElementById("list");
  const all=visible();document.getElementById("resultCount").textContent=all.length+" ponto(s) encontrado(s)";
@@ -57,7 +58,7 @@ document.getElementById("list").addEventListener("click",e=>{
  if(selectedIds.has(p.id)){selectedIds.delete(p.id);clearDetail();}else{selectedIds.add(p.id);select(p);}
  render();
 });
-function clearDetail(){selected=null;document.getElementById("detailTitle").textContent="Selecione um ponto";document.getElementById("detailMeta").innerHTML="";document.getElementById("detailRegion").textContent="";document.getElementById("detailText").textContent="Os pontos marcados aparecem no mapa e na lista abaixo.";document.getElementById("detailSource").innerHTML="";document.getElementById("visitedBtn").hidden=true;}
+function clearDetail(){selected=null;document.getElementById("detailTitle").textContent="Selecione um ponto";document.getElementById("detailMeta").innerHTML="";document.getElementById("detailRegion").textContent="";document.getElementById("detailText").textContent="Os pontos marcados aparecem no mapa e na lista abaixo.";document.getElementById("detailSource").innerHTML="";document.getElementById("visitedBtn").hidden=true;document.getElementById("shareBtn").hidden=true;document.getElementById("detailPhoto").hidden=true;}
 function select(p){
  selected=p;
  document.getElementById("detailTitle").textContent=p.name;
@@ -65,11 +66,11 @@ function select(p){
  document.getElementById("detailRegion").textContent=p.region;
  document.getElementById("detailText").textContent=p.description;
  document.getElementById("detailSource").innerHTML=p.sourceUrl?`<a href="${p.sourceUrl}" target="_blank" rel="noopener">Fonte</a>`:"";
- const btn=document.getElementById("visitedBtn");btn.hidden=false;
+ const btn=document.getElementById("visitedBtn");btn.hidden=false;document.getElementById("shareBtn").hidden=false;const ph=document.getElementById("detailPhoto");if(p.photo){ph.src=p.photo;ph.hidden=false}else ph.hidden=true;history.replaceState(null,"","#ponto="+p.id);
  btn.textContent=visited.has(p.id)?"Marcar como não visitado":"Marcar como visitado";
 }
 document.getElementById("visitedBtn").addEventListener("click",()=>{if(!selected)return;visited.has(selected.id)?visited.delete(selected.id):visited.add(selected.id);saveVisited();render();select(selected);});
-document.getElementById("showAllBtn").addEventListener("click",()=>{selectedIds.clear();clearDetail();render();});
+document.getElementById("showAllBtn").addEventListener("click",()=>{selectedIds.clear();clearDetail();render();const m=location.hash.match(/ponto=(\d+)/);if(m){const p=POINTS.find(x=>x.id===Number(m[1]));if(p){selectedIds.add(p.id);select(p);render();}}});
 const searchEl=document.getElementById("search"),clearBtn=document.getElementById("clearSearch");
 let searchTimer;searchEl.addEventListener("input",()=>{clearBtn.hidden=!searchEl.value;clearTimeout(searchTimer);searchTimer=setTimeout(render,150);});
 clearBtn.addEventListener("click",()=>{searchEl.value="";clearBtn.hidden=true;render();searchEl.focus();});
@@ -79,3 +80,7 @@ document.getElementById("regionFilter").addEventListener("change",e=>{selectedId
  if(!e.target.value){map.fitBounds([[300,300],[760,760]]);return;}
  map.fitBounds([latlng({x:b[0],y:b[3]}),latlng({x:b[2],y:b[1]})]);});
 fetch("https://maurojunges.github.io/mapa-gta-6/points.json?v=3639b").then(r=>r.json()).then(d=>{POINTS=d;POINTS.forEach(p=>p._search=norm(p.name+" "+p.region+" "+labels[p.category]+" "+p.description));render();});
+
+document.getElementById('shareBtn').addEventListener('click',async()=>{if(!selected)return;const url=location.origin+location.pathname+'#ponto='+selected.id;if(navigator.share)await navigator.share({title:selected.name,url});else{await navigator.clipboard.writeText(url);alert('Link copiado: '+url)}});
+document.getElementById('chapterFilter').addEventListener('change',()=>{selectedIds.clear();clearDetail();render();});
+function updateProgress(){const total=POINTS.length,done=POINTS.filter(p=>visited.has(p.id)).length;document.getElementById('progressText').textContent=`Progresso: ${done}/${total} (${total?Math.round(done/total*100):0}%)`;document.getElementById('progressFill').style.width=(total?done/total*100:0)+'%';const by={};POINTS.forEach(p=>{by[p.category]=by[p.category]||[0,0];by[p.category][1]++;if(visited.has(p.id))by[p.category][0]++});document.getElementById('progressCats').textContent=Object.entries(by).map(([c,v])=>`${labels[c]||c} ${v[0]}/${v[1]}`).join(' · ')}

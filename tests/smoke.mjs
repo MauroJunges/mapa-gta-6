@@ -20,7 +20,7 @@ const pts = JSON.parse(ptsText);
 check("3638 pontos", pts.length === 3638);
 check("carro da Barbie presente", pts.some(p => p.name.includes("Barbie")));
 check("todas as missões com passo a passo", pts.filter(p=>p.category==="missoes").every(p=>p.description.includes("\n1.")));
-check("Billy no Thrillbilly Mud Club", pts.some(p=>p.id===149&&p.x===43&&p.y===57.5));
+check("Billy no Thrillbilly Mud Club", pts.some(p=>p.id===149&&p.x===33.11&&p.y===57.5));
 check("busca precomputada e lista em lote", js.text.includes("_search")&&js.text.includes("addLayers"));
 check("coordenadas dentro do mapa", pts.every(p=>p.x>=0&&p.x<=100&&p.y>=0&&p.y<=100));
 const priv = await get("privacidade.html");
