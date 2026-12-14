@@ -44,7 +44,7 @@ function render(){updateProgress();
    const icon=L.divIcon({className:"",html:`<div class="pinbtn${visited.has(p.id)?" visited":""}">${i+1}</div>`,iconSize:[19,19],iconAnchor:[10,10]});
    markers.push(L.marker(latlng(p),{icon,title:p.name}).on("click",()=>select(p)));
   }
-  const b=document.createElement("button");b.className="card"+(selectedIds.has(p.id)?" picked":"");b.dataset.id=p.id;
+  const b=document.createElement("button");b.className="card"+(selectedIds.has(p.id)?" picked":"")+(visited.has(p.id)?" visited":"");b.dataset.id=p.id;
   b.innerHTML=`${selectedIds.has(p.id)?"☑":"☐"} ${i+1}. ${p.name}<small>${labels[p.category]} · ${p.region}${visited.has(p.id)?" · visitado":""}</small>`;
   frag.appendChild(b);
  });
