@@ -58,7 +58,7 @@ document.getElementById("list").addEventListener("click",e=>{
  if(selectedIds.has(p.id)){selectedIds.delete(p.id);clearDetail();}else{selectedIds.add(p.id);select(p);}
  render();
 });
-function clearDetail(){selected=null;document.getElementById("detailTitle").textContent="Selecione um ponto";document.getElementById("detailMeta").innerHTML="";document.getElementById("detailRegion").textContent="";document.getElementById("detailText").textContent="Os pontos marcados aparecem no mapa e na lista abaixo.";document.getElementById("detailSource").innerHTML="";document.getElementById("visitedBtn").hidden=true;document.getElementById("shareBtn").hidden=true;document.getElementById("detailPhoto").hidden=true;}
+function clearDetail(){selected=null;if(location.hash)history.replaceState(null,"",location.pathname+location.search);document.getElementById("detailTitle").textContent="Selecione um ponto";document.getElementById("detailMeta").innerHTML="";document.getElementById("detailRegion").textContent="";document.getElementById("detailText").textContent="Os pontos marcados aparecem no mapa e na lista abaixo.";document.getElementById("detailSource").innerHTML="";document.getElementById("visitedBtn").hidden=true;document.getElementById("shareBtn").hidden=true;document.getElementById("detailPhoto").hidden=true;}
 function select(p){
  selected=p;
  document.getElementById("detailTitle").textContent=p.name;
@@ -70,7 +70,7 @@ function select(p){
  btn.textContent=visited.has(p.id)?"Marcar como não visitado":"Marcar como visitado";
 }
 document.getElementById("visitedBtn").addEventListener("click",()=>{if(!selected)return;visited.has(selected.id)?visited.delete(selected.id):visited.add(selected.id);saveVisited();render();select(selected);});
-document.getElementById("showAllBtn").addEventListener("click",()=>{selectedIds.clear();clearDetail();render();const m=location.hash.match(/ponto=(\d+)/);if(m){const p=POINTS.find(x=>x.id===Number(m[1]));if(p){selectedIds.add(p.id);select(p);render();}}});
+document.getElementById("showAllBtn").addEventListener("click",()=>{selectedIds.clear();clearDetail();render();});
 const searchEl=document.getElementById("search"),clearBtn=document.getElementById("clearSearch");
 let searchTimer;searchEl.addEventListener("input",()=>{clearBtn.hidden=!searchEl.value;clearTimeout(searchTimer);searchTimer=setTimeout(render,150);});
 clearBtn.addEventListener("click",()=>{searchEl.value="";clearBtn.hidden=true;render();searchEl.focus();});

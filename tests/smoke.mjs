@@ -5,7 +5,7 @@ const check = (name, ok) => { console.log((ok ? "OK  " : "FALHA ") + name); if (
 const get = async (path) => { const r = await fetch(base + path); return { status: r.status, text: await r.text() }; };
 const home = await get("");
 check("página inicial responde 200", home.status === 200);
-for (const id of ["search","filter","regionFilter","sectorFilter","map","list","detailTitle","showAllBtn"])
+for (const id of ["search","filter","regionFilter","sectorFilter","chapterFilter","map","list","detailTitle","showAllBtn","shareBtn","visitedBtn"])
   check("componente #" + id + " presente", home.text.includes(`id="${id}"`));
 check("Leaflet carregado", home.text.includes("leaflet"));
 check("link de privacidade presente", home.text.includes("privacidade.html"));
@@ -24,6 +24,12 @@ check("Billy no Thrillbilly Mud Club", pts.some(p=>p.id===149&&p.x===33.11&&p.y=
 check("busca precomputada e lista em lote", js.text.includes("_search")&&js.text.includes("addLayers"));
 check("gestos só no toque, rodinha livre no PC", js.text.includes('matchMedia("(pointer:coarse)")')&&js.text.includes("scrollWheelZoom:true")&&!js.text.includes("gestureHandling:false"));
 check("coordenadas dentro do mapa", pts.every(p=>p.x>=0&&p.x<=100&&p.y>=0&&p.y<=100));
+check("link compartilhado abre no pino", js.text.includes('location.hash.match(/ponto=')&&js.text.includes("map.setView(latlng(p),3)"));
+const showAll = js.text.slice(js.text.indexOf('"showAllBtn"'), js.text.indexOf('"showAllBtn"') + 200);
+check("Mostrar todos não resseleciona o pino do link", !showAll.includes("location.hash")&&showAll.includes("selectedIds.clear()"));
+check("visitado verde no pino e na lista", css.text.includes(".pinbtn.visited{background:#22c55e")&&css.text.includes(".card.visited"));
+check("filtros empilhados no celular", css.text.includes(".controls{display:grid;grid-template-columns:1fr;gap:10px}"));
+check("grupo de pinos abre em leque com linhas", js.text.includes("spiderLegPolylineOptions")&&js.text.includes("spiderfyOnMaxZoom:true"));
 const priv = await get("privacidade.html");
 check("página de privacidade responde 200", priv.status === 200 && priv.text.includes("LGPD"));
 console.log(fails ? `\n${fails} falha(s)` : "\nTudo certo");
