@@ -65,6 +65,13 @@ footer{color:#ffe3ef!important}
 #detail,#detail h2,#detail p{color:#5b2140!important}
 .chip{color:#a62b5a!important}
 .mapinner img{image-rendering:auto;max-width:none!important}
+
+/* Estilo mapa do jogo (pause menu) */
+.mapwrap{background:#0a2a4a!important}
+.mapinner img{filter:saturate(1.25) contrast(1.12) brightness(.94) hue-rotate(-10deg)}
+.mapinner::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(4,24,48,.45) 100%);mix-blend-mode:multiply}
+.pinbtn{background:#ff4fa3!important;color:#111!important;border:2px solid #111!important;box-shadow:0 0 0 2px #fff,0 4px 10px rgba(0,0,0,.5)!important}
+.pinbtn.visited{background:#111!important;color:#ff4fa3!important}
 </style>
 </head>
 <body>
