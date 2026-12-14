@@ -38,13 +38,14 @@ function render(){
  document.getElementById("selCount").textContent=selectedIds.size?selectedIds.size+" selecionado(s): só eles aparecem no mapa.":"Nenhum selecionado: mostrando todos. Toque nos números da lista para marcar só alguns.";
  all.forEach((p,i)=>{
   if(!selectedIds.size||selectedIds.has(p.id)){
-   const icon=L.divIcon({className:"",html:`<div class="pinbtn${visited.has(p.id)?" visited":""}">${i+1}</div>`,iconSize:[24,24],iconAnchor:[12,12]});
+   const icon=L.divIcon({className:"",html:`<div class="pinbtn${visited.has(p.id)?" visited":""}">${i+1}</div>`,iconSize:[19,19],iconAnchor:[10,10]});
    L.marker(latlng(p),{icon,title:p.name}).on("click",()=>select(p)).addTo(layer);
   }
   const b=document.createElement("button");b.className="card"+(selectedIds.has(p.id)?" picked":"");
   b.innerHTML=`${selectedIds.has(p.id)?"☑":"☐"} ${i+1}. ${p.name}<small>${labels[p.category]} · ${p.region}${visited.has(p.id)?" · visitado":""}</small>`;
   b.addEventListener("click",()=>{selectedIds.has(p.id)?selectedIds.delete(p.id):selectedIds.add(p.id);select(p);render();});list.appendChild(b);
  });
+ if(all.length&&(!selected||!all.some(p=>p.id===selected.id)))select(all[0]);
  if(!all.length)list.innerHTML='<p class="muted">Nenhum ponto encontrado.</p>';
 }
 function select(p){
