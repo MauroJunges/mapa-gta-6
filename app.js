@@ -29,24 +29,34 @@ function visible(){
  const f=document.getElementById("filter").value;
  const rf=document.getElementById("regionFilter").value;
  const sf=document.getElementById("sectorFilter").value;
- return POINTS.filter(p=>(!f||p.category===f)&&(!rf||regionOf(p)===rf)&&(!sf||sectorOf(p,rf)===sf)&&(!q||q.split(/\s+/).every(w=>norm(p.name+" "+p.region+" "+labels[p.category]+" "+p.description).includes(w))));
+ const words=q?q.split(/\s+/):[];
+ return POINTS.filter(p=>(!f||p.category===f)&&(!rf||regionOf(p)===rf)&&(!sf||sectorOf(p,rf)===sf)&&words.every(w=>p._search.includes(w)));
 }
 function render(){
  layer.clearLayers();
- const list=document.getElementById("list");list.innerHTML="";
+ const list=document.getElementById("list");
  const all=visible();document.getElementById("resultCount").textContent=all.length+" ponto(s) encontrado(s)";
  document.getElementById("selCount").textContent=selectedIds.size?selectedIds.size+" selecionado(s): só eles aparecem no mapa.":"Nenhum selecionado: mostrando todos. Toque nos números da lista para marcar só alguns.";
+ const markers=[],frag=document.createDocumentFragment();
  all.forEach((p,i)=>{
   if(!selectedIds.size||selectedIds.has(p.id)){
    const icon=L.divIcon({className:"",html:`<div class="pinbtn${visited.has(p.id)?" visited":""}">${i+1}</div>`,iconSize:[19,19],iconAnchor:[10,10]});
-   L.marker(latlng(p),{icon,title:p.name}).on("click",()=>select(p)).addTo(layer);
+   markers.push(L.marker(latlng(p),{icon,title:p.name}).on("click",()=>select(p)));
   }
-  const b=document.createElement("button");b.className="card"+(selectedIds.has(p.id)?" picked":"");
+  const b=document.createElement("button");b.className="card"+(selectedIds.has(p.id)?" picked":"");b.dataset.id=p.id;
   b.innerHTML=`${selectedIds.has(p.id)?"☑":"☐"} ${i+1}. ${p.name}<small>${labels[p.category]} · ${p.region}${visited.has(p.id)?" · visitado":""}</small>`;
-  b.addEventListener("click",()=>{if(selectedIds.has(p.id)){selectedIds.delete(p.id);clearDetail();}else{selectedIds.add(p.id);select(p);}render();});list.appendChild(b);
+  frag.appendChild(b);
  });
+ layer.addLayers(markers);
+ list.replaceChildren(frag);
  if(!all.length)list.innerHTML='<p class="muted">Nenhum ponto encontrado.</p>';
 }
+document.getElementById("list").addEventListener("click",e=>{
+ const b=e.target.closest(".card");if(!b)return;
+ const p=POINTS.find(x=>x.id===Number(b.dataset.id));if(!p)return;
+ if(selectedIds.has(p.id)){selectedIds.delete(p.id);clearDetail();}else{selectedIds.add(p.id);select(p);}
+ render();
+});
 function clearDetail(){selected=null;document.getElementById("detailTitle").textContent="Selecione um ponto";document.getElementById("detailMeta").innerHTML="";document.getElementById("detailRegion").textContent="";document.getElementById("detailText").textContent="Os pontos marcados aparecem no mapa e na lista abaixo.";document.getElementById("detailSource").innerHTML="";document.getElementById("visitedBtn").hidden=true;}
 function select(p){
  selected=p;
@@ -61,11 +71,11 @@ function select(p){
 document.getElementById("visitedBtn").addEventListener("click",()=>{if(!selected)return;visited.has(selected.id)?visited.delete(selected.id):visited.add(selected.id);saveVisited();render();select(selected);});
 document.getElementById("showAllBtn").addEventListener("click",()=>{selectedIds.clear();clearDetail();render();});
 const searchEl=document.getElementById("search"),clearBtn=document.getElementById("clearSearch");
-searchEl.addEventListener("input",()=>{clearBtn.hidden=!searchEl.value;render();});
+let searchTimer;searchEl.addEventListener("input",()=>{clearBtn.hidden=!searchEl.value;clearTimeout(searchTimer);searchTimer=setTimeout(render,150);});
 clearBtn.addEventListener("click",()=>{searchEl.value="";clearBtn.hidden=true;render();searchEl.focus();});
 document.getElementById("filter").addEventListener("change",()=>{selectedIds.clear();clearDetail();render();});
 document.getElementById("sectorFilter").addEventListener("change",()=>{selectedIds.clear();clearDetail();render();});
 document.getElementById("regionFilter").addEventListener("change",e=>{selectedIds.clear();clearDetail();render();const b=sectorBounds[e.target.value];
  if(!e.target.value){map.fitBounds([[300,300],[760,760]]);return;}
  map.fitBounds([latlng({x:b[0],y:b[3]}),latlng({x:b[2],y:b[1]})]);});
-fetch("https://maurojunges.github.io/mapa-gta-6/points.json?v=2933").then(r=>r.json()).then(d=>{POINTS=d;render();});
+fetch("https://maurojunges.github.io/mapa-gta-6/points.json?v=2933b").then(r=>r.json()).then(d=>{POINTS=d;POINTS.forEach(p=>p._search=norm(p.name+" "+p.region+" "+labels[p.category]+" "+p.description));render();});
