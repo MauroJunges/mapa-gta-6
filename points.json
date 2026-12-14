@@ -4983,17 +4983,6 @@
   "sourceUrl": "https://thegta6map.com/articles/gta-6-yago-missions"
  },
  {
-  "id": 152,
-  "name": "Missão oculta — Alvan West (pessoas desaparecidas)",
-  "category": "missoes",
-  "region": "Starlet Motel, Port Gellhorn",
-  "x": 22.1,
-  "y": 36.4,
-  "confidence": "confirmado",
-  "description": "Requisito: Capítulo 2, Jason e Lucia desbloqueados.\n1. Examine os cartazes de desaparecidos no Starlet Motel para adicionar a Kelly County Tip Line.\n2. Entre no armazém em frente à oficina do Moses pelo buraco baixo no lado direito.\n3. Atravesse até a sala de troféus e fotografe as três fotos nos armários.\n4. Corpo 1: porta-malas do carro rosa no ferro-velho a leste do Pay 'n' Spray.\n5. Corpo 2: trailer abandonado sob a caixa d'água, sob a tábua solta do assoalho.\n6. Corpo 3: carro meio submerso no laguinho a oeste de Port Gellhorn.\n7. Denuncie cada corpo pela tip line e volte à sala de troféus para o confronto com Alvan West.",
-  "sourceUrl": "https://gta6wikidb.com/guides/gta-6-missing-persons-serial-killer/"
- },
- {
   "id": 151,
   "name": "Missão oculta — Moses (roubar carros)",
   "category": "missoes",
@@ -6645,7 +6634,7 @@
  },
  {
   "id": 1,
-  "name": "Início da missão do assassino dos manequins",
+  "name": "Missão oculta — Assassino dos manequins (início no Starlet Motel)",
   "category": "missoes",
   "region": "Starlet Motel, Port Gellhorn (Kelly County)",
   "x": 25,

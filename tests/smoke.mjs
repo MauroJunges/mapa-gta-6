@@ -14,7 +14,7 @@ check("CSS com altura garantida do mapa", css.text.includes("min-height:520px"))
 const js = await get("app.js");
 check("JS com busca sem acento", js.text.includes("normalize"));
 const pts = JSON.parse((await get("points.json")).text);
-check("605 pontos", pts.length === 605);
+check("604 pontos", pts.length === 604);
 check("todas as missões com passo a passo", pts.filter(p=>p.category==="missoes").every(p=>p.description.includes("\n1.")));
 check("coordenadas dentro do mapa", pts.every(p=>p.x>=0&&p.x<=100&&p.y>=0&&p.y<=100));
 const priv = await get("privacidade.html");
