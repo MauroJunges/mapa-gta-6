@@ -80,6 +80,16 @@ footer{color:#ffe3ef!important}
 <option value="lugares">Lugares</option><option value="segredos">Segredos</option>
 <option value="dinheiro">Dinheiro</option><option value="lojas">Lojas e serviços</option><option value="outro">Outro</option>
 </select>
+<select id="regionFilter">
+<option value="">Mapa inteiro (todas as regiões)</option>
+<option value="vice">Vice City e Vice Beach</option>
+<option value="keys">Leonida Keys</option>
+<option value="gellhorn">Port Gellhorn e Kelly County</option>
+<option value="ambrosia">Ambrosia</option>
+<option value="kalaga">Mount Kalaga e Lummox County</option>
+<option value="grass">Grassrivers, Hamlet e Mariana County</option>
+<option value="leonard">Leonard County (Belville e Waning Sands)</option>
+</select>
 </div>
 </header>
 <main>
@@ -713,10 +723,20 @@ const labels={missoes:"Missões",armas:"Armas",carros:"Carros",coletaveis:"Colet
 let selected=null;
 const visited=new Set(JSON.parse(localStorage.getItem("mapa-gta6-visited")||"[]"));
 function saveVisited(){localStorage.setItem("mapa-gta6-visited",JSON.stringify([...visited]))}
+function regionOf(p){const r=(p.region+" "+p.name).toLowerCase();
+ if(/vice city|vice beach|ocean beach|downtown|crosstown|stockyard|rockridge|balsero|salton|tequesta|little cuba|la perle|peacock|decor|southside|washington|waxman|vespucci|starfish|dalton|vice-dale/.test(r))return"vice";
+ if(/key lento|leonida keys|permit|southwind|mile zero|catalan|shoeless|goose key/.test(r))return"keys";
+ if(/port gellhorn|kelly|frogswater|starlet/.test(r))return"gellhorn";
+ if(/ambrosia/.test(r))return"ambrosia";
+ if(/mount kalaga|lummox|grayson|millport|bonanza|hyde|moreau|tallaloko/.test(r))return"kalaga";
+ if(/belville|waning sands|leonard|evergreen|lake leonida/.test(r))return"leonard";
+ if(/grassrivers|hamlet|watson|capri|mariana|pelican/.test(r))return"grass";
+ return p.y>76?"keys":p.x>60&&p.y>38?"vice":p.y<26?"kalaga":p.x<38?"gellhorn":"grass";}
 function visible(){
  const q=document.getElementById("search").value.toLowerCase();
  const f=document.getElementById("filter").value;
- return POINTS.filter(p=>(!f||p.category===f)&&(!q||(p.name+" "+p.region+" "+labels[p.category]).toLowerCase().includes(q)));
+ const rf=document.getElementById("regionFilter").value;
+ return POINTS.filter(p=>(!f||p.category===f)&&(!rf||regionOf(p)===rf)&&(!q||(p.name+" "+p.region+" "+labels[p.category]).toLowerCase().includes(q)));
 }
 function render(){
  const pins=document.getElementById("pins");pins.innerHTML="";
@@ -750,6 +770,12 @@ document.getElementById("visitedBtn").addEventListener("click",()=>{
 });
 document.getElementById("search").addEventListener("input",render);
 document.getElementById("filter").addEventListener("change",render);
+const regionBounds={vice:[58,38,92,62],keys:[22,74,66,92],gellhorn:[14,26,44,52],ambrosia:[40,30,60,48],kalaga:[28,6,76,30],grass:[26,52,68,78],leonard:[56,20,92,42]};
+document.getElementById("regionFilter").addEventListener("change",e=>{render();const b=regionBounds[e.target.value];
+ if(!b){setZoom(1);mapWrap.scrollTo(0,0);return;}
+ const w=mapWrap.clientWidth,h=mapWrap.clientHeight;const baseW=mapInner.offsetWidth/zoom;const baseH=mapInner.offsetHeight/zoom;
+ const z=Math.max(1,Math.min(8,Math.min(w/(baseW*(b[2]-b[0])/100),h/(baseH*(b[3]-b[1])/100))));
+ setZoom(z);mapWrap.scrollLeft=baseW*z*b[0]/100;mapWrap.scrollTop=baseH*z*b[1]/100;});
 let zoom=1;const mapInner=document.getElementById("mapInner");const mapWrap=mapInner.parentElement;
 function setZoom(z,cx,cy){const old=zoom;zoom=Math.min(20,Math.max(1,z));mapInner.style.width=(zoom*100)+"%";mapInner.style.setProperty("--zoom",zoom);
  if(cx!==undefined){const r=mapWrap.getBoundingClientRect();const px=(mapWrap.scrollLeft+cx-r.left)/old;const py=(mapWrap.scrollTop+cy-r.top)/old;mapWrap.scrollLeft=px*zoom-(cx-r.left);mapWrap.scrollTop=py*zoom-(cy-r.top);}}
