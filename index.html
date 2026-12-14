@@ -72,6 +72,7 @@ footer{color:#ffe3ef!important}
 .mapinner::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(4,24,48,.45) 100%);mix-blend-mode:multiply}
 .pinbtn{background:#ff4fa3!important;color:#111!important;border:2px solid #111!important;box-shadow:0 0 0 2px #fff,0 4px 10px rgba(0,0,0,.5)!important}
 .pinbtn.visited{background:#111!important;color:#ff4fa3!important}
+.card.picked{outline:3px solid #ff4fa3;background:linear-gradient(180deg,#ffe3ef,#ffd6e7)!important}.selbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
 </style>
 </head>
 <body>
@@ -120,7 +121,7 @@ footer{color:#ffe3ef!important}
 <p id="detailText">Os pontos marcados aparecem no mapa e na lista abaixo.</p>
 <p id="detailSource"></p>
 <button id="visitedBtn" class="secondary" hidden>Marcar como visitado</button>
-<div class="list" id="list"></div>
+<div class="selbar"><button type="button" id="showAllBtn">Mostrar todos</button><span id="selCount" class="muted">Nenhum selecionado: mostrando todos. Toque nos números da lista para marcar só alguns.</span></div><div class="list" id="list"></div>
 </aside>
 </main>
 <footer>Mapa oficial de Leonida © Rockstar Games, usado como referência em site de fã não oficial. Posições dos pinos aproximadas.</footer>
@@ -733,7 +734,7 @@ const POINTS=[
 {"id": 1, "name": "Início da missão do assassino dos manequins", "category": "missoes", "region": "Starlet Motel, Port Gellhorn (Kelly County)", "x": 25, "y": 40, "confidence": "confirmado", "description": "Missão opcional Gellhorn's Missing Tourists, disponível a partir do Capítulo 2. Comece examinando os cartazes de pessoas desaparecidas na recepção/escritório principal do Starlet Motel, em Port Gellhorn. Isso adiciona a Kelly County Tip Line aos contatos. Depois, vá ao armazém abandonado em frente à oficina do Moses: a porta da frente emperra, então contorne pelo lado direito e entre rastejando pelo buraco baixo na parede. Lá dentro, siga até a sala com luz vermelha e atravesse a cortina de plástico para chegar à sala de troféus com as cabeças de manequim e as fotos das vítimas.", "sourceUrl": "https://www.dualshockers.com/gta-6-how-to-find-port-gellhorn-s-missing-tourists/"}
 ];
 const labels={missoes:"Missões",armas:"Armas",carros:"Carros",coletaveis:"Coletáveis",lugares:"Lugares",segredos:"Segredos",dinheiro:"Dinheiro",lojas:"Lojas e serviços",outro:"Outro"};
-let selected=null;
+let selected=null;const selectedIds=new Set();
 const visited=new Set(JSON.parse(localStorage.getItem("mapa-gta6-visited")||"[]"));
 function saveVisited(){localStorage.setItem("mapa-gta6-visited",JSON.stringify([...visited]))}
 function regionOf(p){const r=(p.region+" "+p.name).toLowerCase();
@@ -759,17 +760,20 @@ function visible(){
 function render(){
  const pins=document.getElementById("pins");pins.innerHTML="";
  const list=document.getElementById("list");list.innerHTML="";
- visible().forEach((p,i)=>{
+ const all=visible();
+ document.getElementById("selCount").textContent=selectedIds.size?selectedIds.size+" selecionado(s): só eles aparecem no mapa.":"Nenhum selecionado: mostrando todos. Toque nos números da lista para marcar só alguns.";
+ all.forEach((p,i)=>{
+  const showPin=!selectedIds.size||selectedIds.has(p.id);
   const g=document.createElement("button");
   g.type="button";g.className="pinbtn"+(visited.has(p.id)?" visited":"");
   g.style.left=p.x+"%";g.style.top=p.y+"%";g.title=p.name;
   g.innerHTML=`<span>${i+1}</span>`;
-  g.addEventListener("click",()=>select(p));pins.appendChild(g);
-  const b=document.createElement("button");b.className="card";
-  b.innerHTML=`${i+1}. ${p.name}<small>${labels[p.category]} · ${p.region}${visited.has(p.id)?" · visitado":""}</small>`;
-  b.addEventListener("click",()=>select(p));list.appendChild(b);
+  g.addEventListener("click",()=>select(p));if(showPin)pins.appendChild(g);
+  const b=document.createElement("button");b.className="card"+(selectedIds.has(p.id)?" picked":"");
+  b.innerHTML=`${selectedIds.has(p.id)?"☑":"☐"} ${i+1}. ${p.name}<small>${labels[p.category]} · ${p.region}${visited.has(p.id)?" · visitado":""}</small>`;
+  b.addEventListener("click",()=>{selectedIds.has(p.id)?selectedIds.delete(p.id):selectedIds.add(p.id);select(p);render();});list.appendChild(b);
  });
- if(!visible().length)list.innerHTML='<p class="muted">Nenhum ponto encontrado.</p>';
+ if(!all.length)list.innerHTML='<p class="muted">Nenhum ponto encontrado.</p>';
 }
 function select(p){
  selected=p;
@@ -786,6 +790,7 @@ document.getElementById("visitedBtn").addEventListener("click",()=>{
  visited.has(selected.id)?visited.delete(selected.id):visited.add(selected.id);
  saveVisited();render();select(selected);
 });
+document.getElementById("showAllBtn").addEventListener("click",()=>{selectedIds.clear();render();});
 document.getElementById("search").addEventListener("input",render);
 document.getElementById("filter").addEventListener("change",render);
 document.getElementById("sectorFilter").addEventListener("change",render);
