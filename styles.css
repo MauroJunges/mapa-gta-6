@@ -82,3 +82,20 @@ h1,h2{font-family:'Baloo 2','Nunito',sans-serif!important}
 .card{transition:transform .15s ease,box-shadow .15s ease}
 .list{max-height:60vh;overflow:auto;padding-right:4px}
 .panel{box-shadow:0 18px 40px rgba(0,0,0,.25)}
+
+/* Layout v2 — mais leve e usável no celular */
+header{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);background:rgba(42,16,48,.82);border-bottom:1px solid rgba(255,255,255,.14);padding:14px 16px 12px}
+header h1{margin:0;font-size:clamp(24px,6vw,40px);line-height:1.05}
+.sub{margin:4px 0 10px;opacity:.92}
+.controls{display:grid;grid-template-columns:1fr;gap:8px}
+.controls input,.controls select{width:100%;min-height:46px;border-radius:14px;background:#fff7fa;color:#4a1732;border:2px solid #ffc2d6;padding:10px 12px;font:inherit}
+main{display:grid;grid-template-columns:1fr;gap:14px;padding:12px;max-width:1400px;margin:auto}
+.mapwrap{height:min(74vh,820px);border-radius:22px;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.35);border:3px solid rgba(255,255,255,.35)}
+.zoombar{position:sticky;top:10px;left:10px;z-index:20;display:flex;gap:8px;width:max-content}
+.zoombar button{min-width:46px;min-height:46px;border-radius:999px;font-size:20px;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.panel{border-radius:22px;padding:18px}
+.card{width:100%;border-radius:16px;padding:12px 14px;margin:0 0 8px;background:#fff!important;border:2px solid #ffd6e7;text-align:left}
+.card:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(166,43,90,.18)}
+.list{max-height:52vh}
+footer{padding:18px;text-align:center}
+@media(min-width:900px){.controls{grid-template-columns:2fr 1fr 1fr 1fr}main{grid-template-columns:minmax(0,1.6fr) minmax(340px,.9fr);align-items:start}.panel{position:sticky;top:150px}.list{max-height:46vh}}
