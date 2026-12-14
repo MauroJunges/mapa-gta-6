@@ -17,7 +17,7 @@ const sectorBounds={vice:[58,38,92,62],keys:[22,74,66,92],gellhorn:[14,26,44,52]
 function sectorOf(p,rf){const b=sectorBounds[rf||regionOf(p)]||sectorBounds[""];const cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2;const dx=(p.x-cx)/((b[2]-b[0])/2),dy=(p.y-cy)/((b[3]-b[1])/2);
  if(Math.abs(dx)<0.34&&Math.abs(dy)<0.34)return"centro";
  return Math.abs(dy)>=Math.abs(dx)?(dy<0?"norte":"sul"):(dx<0?"oeste":"leste");}
-const map=L.map("map",{crs:L.extend({},L.CRS.Simple,{transformation:new L.Transformation(1,0,-1,1024)}),minZoom:0,maxZoom:6,zoomSnap:.25,attributionControl:false,gestureHandling:true,scrollWheelZoom:true,gestureHandlingOptions:{text:{touch:"Use dois dedos para mover o mapa",scroll:"Use Ctrl + rolagem para aproximar",scrollMac:"Use \u2318 + rolagem para aproximar"}}});
+const map=L.map("map",{crs:L.extend({},L.CRS.Simple,{transformation:new L.Transformation(1,0,-1,1024)}),minZoom:0,maxZoom:6,zoomSnap:.25,attributionControl:false,gestureHandling:L.Browser.touch,scrollWheelZoom:true,gestureHandlingOptions:{text:{touch:"Use dois dedos para mover o mapa",scroll:"Use Ctrl + rolagem para aproximar",scrollMac:"Use \u2318 + rolagem para aproximar"}}});
 const bounds=[[0,0],[1024,1024]];
 const Tiles=L.TileLayer.extend({getTileUrl(c){return `tiles/${c.z}/${c.z},${c.y},${c.x}.jpg`;}});
 new Tiles("",{tileSize:256,bounds,noWrap:true,maxNativeZoom:3,errorTileUrl:"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"}).addTo(map);
