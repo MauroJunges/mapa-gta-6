@@ -14,7 +14,7 @@ check("CSS com altura garantida do mapa", css.text.includes("min-height:520px"))
 const js = await get("app.js");
 check("JS com busca sem acento", js.text.includes("normalize"));
 const pts=JSON.parse((await (await fetch("https://maurojunges.github.io/mapa-gta-6/points.json")).text()));
-check("3638 pontos", pts.length === 3638);
+check("3650 pontos", pts.length === 3650);
 check("carro da Barbie presente", pts.some(p => p.name.includes("Barbie")));
 check("todas as missões com passo a passo", pts.filter(p=>p.category==="missoes").every(p=>p.description.includes("\n1.")));
 check("Billy no Thrillbilly Mud Club", pts.some(p=>p.id===149&&p.x===33.11&&p.y===57.5));
