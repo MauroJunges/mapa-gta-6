@@ -17,7 +17,7 @@ function sectorOf(p,rf){const b=sectorBounds[rf||regionOf(p)]||sectorBounds[""];
  if(Math.abs(dx)<0.34&&Math.abs(dy)<0.34)return"centro";
  return Math.abs(dy)>=Math.abs(dx)?(dy<0?"norte":"sul"):(dx<0?"oeste":"leste");}
 const W=2805,H=3840;
-const map=L.map("map",{crs:L.CRS.Simple,minZoom:-2,maxZoom:4,zoomSnap:.25,attributionControl:false,gestureHandling:true,gestureHandlingOptions:{text:{touch:"Use dois dedos para mover o mapa",scroll:"Use Ctrl + rolagem para aproximar",scrollMac:"Use ⌘ + rolagem para aproximar"}}});
+const map=L.map("map",{crs:L.CRS.Simple,minZoom:-2,maxZoom:1.5,zoomSnap:.25,attributionControl:false,gestureHandling:true,gestureHandlingOptions:{text:{touch:"Use dois dedos para mover o mapa",scroll:"Use Ctrl + rolagem para aproximar",scrollMac:"Use ⌘ + rolagem para aproximar"}}});
 const bounds=[[0,0],[H,W]];
 L.imageOverlay("https://mygta.co/_astro/leonida-map.DlwuCr0X_ZIKUkx.webp",bounds).addTo(map);
 map.fitBounds(bounds);setTimeout(()=>{map.invalidateSize();map.fitBounds(bounds);},300);
