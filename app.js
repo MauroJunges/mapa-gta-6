@@ -55,7 +55,7 @@ function render(){updateProgress();
 }
 document.getElementById("list").addEventListener("click",e=>{
  const b=e.target.closest(".card");if(!b)return;
- const p=POINTS.find(x=>x.id===Number(b.dataset.id));if(!p)return;
+ const p=POINTS.find(x=>String(x.id)===b.dataset.id);if(!p)return;
  if(selectedIds.has(p.id)){selectedIds.delete(p.id);clearDetail();}else{selectedIds.add(p.id);select(p);}
  render();
 });
