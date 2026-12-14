@@ -1,5 +1,5 @@
 let POINTS=[];
-const labels={missoes:"Missões",armas:"Armas",carros:"Carros",coletaveis:"Coletáveis",lugares:"Lugares",segredos:"Segredos",dinheiro:"Dinheiro",lojas:"Lojas e serviços",outro:"Outro"};
+const labels={missoes:"Missões",armas:"Armas",carros:"Carros",coletaveis:"Coletáveis",lugares:"Lugares",segredos:"Segredos",dinheiro:"Dinheiro",lojas:"Lojas e serviços",corridas:"Corridas",acrobacias:"Acrobacias",atividades:"Atividades",aeroportos:"Aeroportos",casas:"Casas seguras e garagens"};
 let selected=null;const selectedIds=new Set();
 const visited=new Set(JSON.parse(localStorage.getItem("mapa-gta6-visited")||"[]"));
 function saveVisited(){localStorage.setItem("mapa-gta6-visited",JSON.stringify([...visited]))}
@@ -22,7 +22,7 @@ const Tiles=L.TileLayer.extend({getTileUrl(c){return `tiles/${c.z}/${c.z},${c.y}
 new Tiles("",{tileSize:256,bounds,noWrap:true,maxNativeZoom:3,errorTileUrl:"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"}).addTo(map);
 map.fitBounds([[300,300],[760,760]]);setTimeout(()=>{map.invalidateSize();map.fitBounds([[300,300],[760,760]]);},300);
 const layer=L.markerClusterGroup({maxClusterRadius:55,showCoverageOnHover:false,iconCreateFunction:c=>L.divIcon({className:"",html:`<div class="clusterpin">${c.getChildCount()}</div>`,iconSize:[34,34],iconAnchor:[17,17]})}).addTo(map);
-function latlng(p){const gx=(p.x-55)*190,gy=(55-p.y)*200;return[(gy+16384)/32,(gx+16384)/32]}
+function latlng(p){const gx=(p.x-52)*210,gy=(52-p.y)*210;return[(gy+16384)/32,(gx+16384)/32]}
 function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
 function visible(){
  const q=norm(document.getElementById("search").value.trim());
@@ -68,4 +68,4 @@ document.getElementById("sectorFilter").addEventListener("change",()=>{selectedI
 document.getElementById("regionFilter").addEventListener("change",e=>{selectedIds.clear();clearDetail();render();const b=sectorBounds[e.target.value];
  if(!e.target.value){map.fitBounds([[300,300],[760,760]]);return;}
  map.fitBounds([latlng({x:b[0],y:b[3]}),latlng({x:b[2],y:b[1]})]);});
-fetch("https://maurojunges.github.io/mapa-gta-6/points.json").then(r=>r.json()).then(d=>{POINTS=d;render();});
+fetch("https://maurojunges.github.io/mapa-gta-6/points.json?v=604").then(r=>r.json()).then(d=>{POINTS=d;render();});
