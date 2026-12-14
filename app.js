@@ -66,7 +66,7 @@ function select(p){
  document.getElementById("detailRegion").textContent=p.region;
  document.getElementById("detailText").textContent=p.description;
  document.getElementById("detailSource").innerHTML=p.sourceUrl?`<a href="${p.sourceUrl}" target="_blank" rel="noopener">Fonte</a>`:"";
- const btn=document.getElementById("visitedBtn");btn.hidden=false;document.getElementById("shareBtn").hidden=false;const ph=document.getElementById("detailPhoto");if(p.photo){ph.src=p.photo;ph.hidden=false}else ph.hidden=true;history.replaceState(null,"","#ponto="+p.id);
+ const btn=document.getElementById("visitedBtn");btn.hidden=false;document.getElementById("shareBtn").hidden=false;const ph=document.getElementById("detailPhoto");if(p.photo){ph.src=p.photo;ph.hidden=false}else ph.hidden=true;document.getElementById("detailSource").innerHTML+=(p.photoCredit?` · Foto: ${p.photoCredit}`:"");history.replaceState(null,"","#ponto="+p.id);
  btn.textContent=visited.has(p.id)?"Marcar como não visitado":"Marcar como visitado";
 }
 document.getElementById("visitedBtn").addEventListener("click",()=>{if(!selected)return;visited.has(selected.id)?visited.delete(selected.id):visited.add(selected.id);saveVisited();render();select(selected);});
