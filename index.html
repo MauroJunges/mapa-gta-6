@@ -90,6 +90,12 @@ footer{color:#ffe3ef!important}
 <option value="grass">Grassrivers, Hamlet e Mariana County</option>
 <option value="leonard">Leonard County (Belville e Waning Sands)</option>
 </select>
+<select id="sectorFilter">
+<option value="">Todos os setores</option>
+<option value="norte">Norte</option><option value="sul">Sul</option>
+<option value="leste">Leste</option><option value="oeste">Oeste</option>
+<option value="centro">Centro</option>
+</select>
 </div>
 </header>
 <main>
@@ -732,11 +738,16 @@ function regionOf(p){const r=(p.region+" "+p.name).toLowerCase();
  if(/belville|waning sands|leonard|evergreen|lake leonida/.test(r))return"leonard";
  if(/grassrivers|hamlet|watson|capri|mariana|pelican/.test(r))return"grass";
  return p.y>76?"keys":p.x>60&&p.y>38?"vice":p.y<26?"kalaga":p.x<38?"gellhorn":"grass";}
+const sectorBounds={vice:[58,38,92,62],keys:[22,74,66,92],gellhorn:[14,26,44,52],ambrosia:[40,30,60,48],kalaga:[28,6,76,30],grass:[26,52,68,78],leonard:[56,20,92,42],"":[14,6,92,92]};
+function sectorOf(p,rf){const b=sectorBounds[rf||regionOf(p)]||sectorBounds[""];const cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2;const dx=(p.x-cx)/((b[2]-b[0])/2),dy=(p.y-cy)/((b[3]-b[1])/2);
+ if(Math.abs(dx)<0.34&&Math.abs(dy)<0.34)return"centro";
+ return Math.abs(dy)>=Math.abs(dx)?(dy<0?"norte":"sul"):(dx<0?"oeste":"leste");}
 function visible(){
  const q=document.getElementById("search").value.toLowerCase();
  const f=document.getElementById("filter").value;
  const rf=document.getElementById("regionFilter").value;
- return POINTS.filter(p=>(!f||p.category===f)&&(!rf||regionOf(p)===rf)&&(!q||(p.name+" "+p.region+" "+labels[p.category]).toLowerCase().includes(q)));
+ const sf=document.getElementById("sectorFilter").value;
+ return POINTS.filter(p=>(!f||p.category===f)&&(!rf||regionOf(p)===rf)&&(!sf||sectorOf(p,rf)===sf)&&(!q||(p.name+" "+p.region+" "+labels[p.category]).toLowerCase().includes(q)));
 }
 function render(){
  const pins=document.getElementById("pins");pins.innerHTML="";
@@ -770,6 +781,7 @@ document.getElementById("visitedBtn").addEventListener("click",()=>{
 });
 document.getElementById("search").addEventListener("input",render);
 document.getElementById("filter").addEventListener("change",render);
+document.getElementById("sectorFilter").addEventListener("change",render);
 const regionBounds={vice:[58,38,92,62],keys:[22,74,66,92],gellhorn:[14,26,44,52],ambrosia:[40,30,60,48],kalaga:[28,6,76,30],grass:[26,52,68,78],leonard:[56,20,92,42]};
 document.getElementById("regionFilter").addEventListener("change",e=>{render();const b=regionBounds[e.target.value];
  if(!b){setZoom(1);mapWrap.scrollTo(0,0);return;}
