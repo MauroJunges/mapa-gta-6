@@ -110,3 +110,5 @@ footer{padding:18px;text-align:center}
 .searchbox input{padding-right:48px!important}
 #clearSearch{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:999px;border:0;background:#ffe3ef;color:#a62b5a;font-size:22px;font-weight:900}
 #resultCount{color:#ffd6e7;font-size:13px}
+.mapwrap{height:min(74vh,820px)!important;min-height:520px}
+#map{height:100%!important;min-height:520px}
