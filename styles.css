@@ -127,3 +127,7 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 
 .clusterpin{width:34px;height:34px;border-radius:50%;background:#ff4fa3;color:#fff;border:3px solid #fff;outline:2px solid #a62b5a;display:flex;align-items:center;justify-content:center;font-weight:900;box-shadow:0 6px 16px rgba(0,0,0,.35)}
 .list{max-height:none;overflow:visible}
+.mascot{pointer-events:auto;cursor:pointer}
+.wanted{position:fixed;top:14px;right:14px;z-index:9999;font-size:30px;letter-spacing:2px;text-shadow:0 2px 8px #000;animation:wantedblink .5s infinite alternate}
+@keyframes wantedblink{from{opacity:1}to{opacity:.35}}
+.eggmsg{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:9999;background:#fff7fa;color:#4a1732;border:3px solid #ff4fa3;border-radius:999px;padding:10px 18px;font-weight:800;box-shadow:0 8px 30px #0008;white-space:nowrap}
