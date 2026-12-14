@@ -31,6 +31,8 @@ check("visitado verde no pino e na lista", css.text.includes(".pinbtn.visited{ba
 check("filtros em duas colunas no celular", css.text.includes(".controls{grid-template-columns:1fr 1fr!important;gap:12px!important}"));
 check("filtros empilhados no celular", css.text.includes(".controls{display:grid;grid-template-columns:1fr;gap:10px}"));
 check("grupo de pinos abre em leque com linhas", js.text.includes("spiderLegPolylineOptions")&&js.text.includes("spiderfyOnMaxZoom:true"));
+check("ids únicos (link e visitado sem colisão)", new Set(pts.map(p=>p.id)).size===pts.length);
+check("foto de região rotulada", js.text.includes("Foto de referência da região")&&pts.some(p=>p.photoScope==="regiao"));
 const priv = await get("privacidade.html");
 check("página de privacidade responde 200", priv.status === 200 && priv.text.includes("LGPD"));
 console.log(fails ? `\n${fails} falha(s)` : "\nTudo certo");
