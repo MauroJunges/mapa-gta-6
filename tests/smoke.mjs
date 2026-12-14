@@ -1,5 +1,5 @@
 // Teste funcional leve: roda depois do deploy com `node tests/smoke.mjs`
-const base = process.env.SITE || "https://maurojunges.github.io/mapa-gta-6/";
+const base = process.env.SITE || "https://gtavihelper-mau-f1ae.vercel.app/";
 let fails = 0;
 const check = (name, ok) => { console.log((ok ? "OK  " : "FALHA ") + name); if (!ok) fails++; };
 const get = async (path) => { const r = await fetch(base + path); return { status: r.status, text: await r.text() }; };
@@ -13,10 +13,7 @@ const css = await get("styles.css");
 check("CSS com altura garantida do mapa", css.text.includes("min-height:520px"));
 const js = await get("app.js");
 check("JS com busca sem acento", js.text.includes("normalize"));
-let ptsText = (await get("points.json")).text;
-if (!ptsText.trimStart().startsWith("[")) // Vercel busca os pontos do GitHub Pages
-  ptsText = await (await fetch("https://maurojunges.github.io/mapa-gta-6/points.json")).text();
-const pts = JSON.parse(ptsText);
+const pts=(await Promise.all(Array.from({length:80},async(_,i)=>JSON.parse((await get("points/"+String(i).padStart(2,"0")+".json")).text)))).flat();
 check("3638 pontos", pts.length === 3638);
 check("carro da Barbie presente", pts.some(p => p.name.includes("Barbie")));
 check("todas as missões com passo a passo", pts.filter(p=>p.category==="missoes").every(p=>p.description.includes("\n1.")));
