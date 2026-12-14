@@ -68,4 +68,4 @@ document.getElementById("sectorFilter").addEventListener("change",()=>{selectedI
 document.getElementById("regionFilter").addEventListener("change",e=>{selectedIds.clear();clearDetail();render();const b=sectorBounds[e.target.value];
  if(!e.target.value){map.fitBounds([[300,300],[760,760]]);return;}
  map.fitBounds([latlng({x:b[0],y:b[3]}),latlng({x:b[2],y:b[1]})]);});
-fetch("https://maurojunges.github.io/mapa-gta-6/points.json?v=604").then(r=>r.json()).then(d=>{POINTS=d;render();});
+fetch("https://maurojunges.github.io/mapa-gta-6/points.json?v=691").then(r=>r.json()).then(d=>{POINTS=d;render();});
