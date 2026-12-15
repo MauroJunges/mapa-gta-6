@@ -28,6 +28,7 @@ check("visitado verde no pino e na lista", css.text.includes(".pinbtn.visited{ba
 check("filtros em duas colunas no celular", css.text.includes(".controls{grid-template-columns:1fr 1fr!important;gap:12px!important}"));
 check("filtros empilhados no celular", css.text.includes(".controls{display:grid;grid-template-columns:1fr;gap:10px}"));
 check("grupo de pinos abre em leque com linhas", js.text.includes("spiderLegPolylineOptions")&&js.text.includes("spiderfyOnMaxZoom:true"));
+check("Waning Sands fora do mar", pts.filter(p=>[599,585,583,78,62,658,3403,3259].includes(p.id)).every(p=>p.x<54));
 check("ids únicos (link e visitado sem colisão)", new Set(pts.map(p=>p.id)).size===pts.length);
 check("sem foto de região", !pts.some(p=>p.photoScope==="regiao"));
 const priv = await get("privacidade.html");
