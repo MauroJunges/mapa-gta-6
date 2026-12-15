@@ -156,3 +156,5 @@ h1{position:relative;z-index:2;margin-top:28px!important}
 #progressBox{order:99}
 #progressCats{display:none}
 #progressBox:hover #progressCats,#progressBox:focus-within #progressCats{display:block}
+
+#progressBox{cursor:pointer}
