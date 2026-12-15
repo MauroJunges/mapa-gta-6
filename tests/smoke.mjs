@@ -42,5 +42,7 @@ check("progresso abre só no clique/teclado", js.text.includes("toggleProgress")
 check("estado vazio com limpar filtros", js.text.includes("clearFiltersBtn"));
 check("privacidade cita Vercel e GitHub Pages", priv.text.includes("Vercel")&&priv.text.includes("GitHub Pages"));
 check("contador de visitas presente e divulgado na privacidade", home.text.includes("/_vercel/insights/script.js")&&priv.text.includes("Vercel Analytics")&&priv.text.includes("não usa cookies")&&!priv.text.includes("análise de comportamento"));
+check("prévia de compartilhamento com endereço oficial", home.text.includes('property="og:url" content="https://mapa-gta6.vercel.app/"')&&home.text.includes('rel="canonical" href="https://mapa-gta6.vercel.app/"'));
+check("compartilhar ponto gera sempre o endereço oficial", js.text.includes("'https://mapa-gta6.vercel.app/#ponto='")&&!js.text.includes("location.origin+location.pathname"));
 console.log(fails ? `\n${fails} falha(s)` : "\nTudo certo");
 process.exit(fails ? 1 : 0);
