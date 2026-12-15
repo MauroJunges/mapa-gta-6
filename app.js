@@ -21,9 +21,9 @@ function visible(){
  const q=norm(document.getElementById("search").value.trim());
  const f=document.getElementById("filter").value;
  const rf=document.getElementById("regionFilter").value;
- const sf=document.getElementById("sectorFilter").value;const ch=document.getElementById("chapterFilter").value;
+ const sf=document.getElementById("sectorFilter").value;const ch=document.getElementById("chapterFilter").value;const vf=document.getElementById("visitedFilter").value;
  const words=q?q.split(/\s+/):[];
- return POINTS.filter(p=>(q||!f||p.category===f)&&(!rf||regionOf(p)===rf)&&(!sf||sectorOf(p,rf)===sf)&&(!ch||chapterOf(p)<=Number(ch))&&words.every(w=>p._search.includes(w)));
+ return POINTS.filter(p=>(q||!f||p.category===f)&&(!rf||regionOf(p)===rf)&&(!sf||sectorOf(p,rf)===sf)&&(!ch||chapterOf(p)<=Number(ch))&&(!vf||(vf==="sim")===visited.has(p.id))&&words.every(w=>p._search.includes(w)));
 }
 function render(){updateProgress();
  layer.clearLayers();
@@ -76,9 +76,10 @@ loadPoints();
 
 document.getElementById('shareBtn').addEventListener('click',async()=>{if(!selected)return;const url='https://mapa-gta6.vercel.app/#ponto='+encodeURIComponent(selected.id);try{if(navigator.share)await navigator.share({title:selected.name,url});else{await navigator.clipboard.writeText(url);alert('Link copiado: '+url)}}catch(e){if(e&&e.name!=="AbortError")alert('Link do ponto: '+url)}});
 document.getElementById('chapterFilter').addEventListener('change',()=>{selectedIds.clear();clearDetail();resetLimit();render();});
+document.getElementById('visitedFilter').addEventListener('change',()=>{selectedIds.clear();clearDetail();resetLimit();render();});
 function updateProgress(){const total=POINTS.length,done=POINTS.filter(p=>visited.has(p.id)).length;document.getElementById('progressText').textContent=`Progresso: ${done}/${total} (${total?Math.round(done/total*100):0}%)`;document.getElementById('progressFill').style.width=(total?done/total*100:0)+'%';const by={};POINTS.forEach(p=>{by[p.category]=by[p.category]||[0,0];by[p.category][1]++;if(visited.has(p.id))by[p.category][0]++});document.getElementById('progressCats').textContent=Object.entries(by).map(([c,v])=>`${labels[c]||c} ${v[0]}/${v[1]}`).join(' · ')}
 
-function resetAll(){document.getElementById("search").value="";clearBtn.hidden=true;document.getElementById("filter").selectedIndex=0;document.getElementById("regionFilter").value="";document.getElementById("chapterFilter").value="";document.getElementById("sectorFilter").value="";selectedIds.clear();clearDetail();resetLimit();render();map.fitBounds([[300,300],[760,760]]);window.scrollTo({top:0,behavior:"smooth"});}
+function resetAll(){document.getElementById("search").value="";clearBtn.hidden=true;document.getElementById("filter").selectedIndex=0;document.getElementById("regionFilter").value="";document.getElementById("chapterFilter").value="";document.getElementById("sectorFilter").value="";document.getElementById("visitedFilter").value="";selectedIds.clear();clearDetail();resetLimit();render();map.fitBounds([[300,300],[760,760]]);window.scrollTo({top:0,behavior:"smooth"});}
 document.getElementById("siteTitle").addEventListener("click",resetAll);
 
 const progressBox=document.getElementById("progressBox");function toggleProgress(){const c=document.getElementById("progressCats");const open=c.style.display!=="block";c.style.display=open?"block":"none";progressBox.setAttribute("aria-expanded",String(open));}progressBox.addEventListener("click",toggleProgress);progressBox.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggleProgress();}});

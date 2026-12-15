@@ -5,7 +5,7 @@ const check = (name, ok) => { console.log((ok ? "OK  " : "FALHA ") + name); if (
 const get = async (path) => { const r = await fetch(base + path); return { status: r.status, text: await r.text() }; };
 const home = await get("");
 check("página inicial responde 200", home.status === 200);
-for (const id of ["search","filter","regionFilter","sectorFilter","chapterFilter","map","list","detailTitle","showAllBtn","shareBtn","visitedBtn"])
+for (const id of ["search","filter","regionFilter","sectorFilter","chapterFilter","visitedFilter","map","list","detailTitle","showAllBtn","shareBtn","visitedBtn"])
   check("componente #" + id + " presente", home.text.includes(`id="${id}"`));
 check("Leaflet carregado", home.text.includes("leaflet"));
 check("link de privacidade presente", home.text.includes("privacidade.html"));
@@ -52,6 +52,7 @@ for (const icon of ["/icon-192.png", "/icon-512.png"]) {
   const r = await fetch(base.replace(/\/$/, "") + icon);
   check("ícone " + icon + " responde PNG", r.status === 200 && (r.headers.get("content-type") || "").includes("image/png"));
 }
+check("filtro de visitados combinável e resetado pelo título", home.text.includes("Só não visitados")&&js.text.includes('(vf==="sim")===visited.has(p.id)')&&js.text.includes('document.getElementById("visitedFilter").value=""'));
 check("botão instalar com alternativa manual no celular", home.text.includes("Adicionar à tela inicial") && home.text.includes("beforeinstallprompt"));
 console.log(fails ? `\n${fails} falha(s)` : "\nTudo certo");
 process.exit(fails ? 1 : 0);
