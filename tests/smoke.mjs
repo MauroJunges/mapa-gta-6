@@ -35,5 +35,11 @@ check("ids únicos (link e visitado sem colisão)", new Set(pts.map(p=>p.id)).si
 check("sem foto de região", !pts.some(p=>p.photoScope==="regiao"));
 const priv = await get("privacidade.html");
 check("página de privacidade responde 200", priv.status === 200 && priv.text.includes("LGPD"));
+check("fonte Baloo/Nunito via link (não @import no meio do CSS)", home.text.includes("fonts.googleapis.com/css2")&&!css.text.includes("@import"));
+check("título reseta sem recarregar", js.text.includes("function resetAll()")&&!js.text.includes("location.reload()"));
+check("filtro de capítulo reseta a lista", js.text.includes("chapterFilter').addEventListener('change',()=>{selectedIds.clear();clearDetail();resetLimit();"));
+check("progresso abre só no clique/teclado", js.text.includes("toggleProgress")&&!css.text.includes("#progressBox:hover"));
+check("estado vazio com limpar filtros", js.text.includes("clearFiltersBtn"));
+check("privacidade cita Vercel e GitHub Pages", priv.text.includes("Vercel")&&priv.text.includes("GitHub Pages"));
 console.log(fails ? `\n${fails} falha(s)` : "\nTudo certo");
 process.exit(fails ? 1 : 0);

@@ -40,7 +40,7 @@ function render(){updateProgress();
  layer.addLayers(markers);
  list.replaceChildren(frag);
  if(shown.length<all.length){const m=document.createElement("p");m.className="muted";m.textContent="Mostrando "+shown.length+" de "+all.length+". ";const b=document.createElement("button");b.type="button";b.id="moreBtn";b.textContent="Mostrar mais";b.onclick=()=>{listLimit+=300;render();};m.appendChild(b);frag.appendChild(m);list.replaceChildren(frag);}
- if(!all.length)list.innerHTML='<p class="muted">Nenhum ponto encontrado.</p>';
+ if(!all.length){list.innerHTML='<div class="empty"><p class="muted">Nenhum ponto encontrado com esses filtros.</p><button type="button" id="clearFiltersBtn">Limpar busca e filtros</button></div>';document.getElementById("clearFiltersBtn").onclick=resetAll;}
 }
 document.getElementById("list").addEventListener("click",e=>{
  const b=e.target.closest(".card");if(!b)return;
@@ -56,7 +56,7 @@ function select(p,scroll){
  document.getElementById("detailRegion").textContent=p.region;
  document.getElementById("detailText").textContent=p.description;
  document.getElementById("detailSource").innerHTML=p.sourceUrl?`<a href="${p.sourceUrl}" target="_blank" rel="noopener">Fonte</a>`:"";
- const btn=document.getElementById("visitedBtn");btn.hidden=false;document.getElementById("shareBtn").hidden=false;const ph=document.getElementById("detailPhoto");if(p.photo){ph.src=p.photo;ph.hidden=false}else ph.hidden=true;document.getElementById("detailSource").innerHTML+=(p.photo?(p.photoScope==="regiao"?" · Foto de referência da região":" · Foto do ponto"):"")+(p.photoCredit?` · Foto: ${p.photoCredit}`:"");history.replaceState(null,"","#ponto="+p.id);
+ const btn=document.getElementById("visitedBtn");btn.hidden=false;document.getElementById("shareBtn").hidden=false;const ph=document.getElementById("detailPhoto");if(p.photo){ph.src=p.photo;ph.alt="Foto de "+p.name;ph.hidden=false}else ph.hidden=true;document.getElementById("detailSource").innerHTML+=(p.photo?(p.photoScope==="regiao"?" · Foto de referência da região":" · Foto do ponto"):"")+(p.photoCredit?` · Foto: ${p.photoCredit}`:"");history.replaceState(null,"","#ponto="+encodeURIComponent(p.id));
  btn.textContent=visited.has(p.id)?"Marcar como não visitado":"Marcar como visitado";
  if(scroll&&window.matchMedia("(max-width:900px)").matches)document.getElementById("detailPanel").scrollIntoView({behavior:"smooth",block:"start"});
 }
@@ -74,10 +74,11 @@ function loadPoints(){const st=document.getElementById("loadStatus");st.hidden=f
  fetch("https://maurojunges.github.io/mapa-gta-6/points.json?v=3662keywatson20261215").then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>{POINTS=d;POINTS.forEach(p=>p._search=norm(p.name+" "+p.region+" "+labels[p.category]+" "+p.description));st.hidden=true;const m=location.hash.match(/ponto=([^&]+)/);if(m){const p=POINTS.find(x=>String(x.id)===decodeURIComponent(m[1]));if(p){selectedIds.add(p.id);select(p);render();map.setView(latlng(p),3);return;}}render();}).catch(()=>{st.hidden=false;st.innerHTML='Não foi possível carregar os pontos. <button type="button" id="retryLoad">Tentar de novo</button>';document.getElementById("retryLoad").onclick=loadPoints;document.getElementById("resultCount").textContent="Erro ao carregar os pontos.";});}
 loadPoints();
 
-document.getElementById('shareBtn').addEventListener('click',async()=>{if(!selected)return;const url=location.origin+location.pathname+'#ponto='+encodeURIComponent(selected.id);if(navigator.share)await navigator.share({title:selected.name,url});else{await navigator.clipboard.writeText(url);alert('Link copiado: '+url)}});
-document.getElementById('chapterFilter').addEventListener('change',()=>{selectedIds.clear();clearDetail();render();});
+document.getElementById('shareBtn').addEventListener('click',async()=>{if(!selected)return;const url=location.origin+location.pathname+'#ponto='+encodeURIComponent(selected.id);try{if(navigator.share)await navigator.share({title:selected.name,url});else{await navigator.clipboard.writeText(url);alert('Link copiado: '+url)}}catch(e){if(e&&e.name!=="AbortError")alert('Link do ponto: '+url)}});
+document.getElementById('chapterFilter').addEventListener('change',()=>{selectedIds.clear();clearDetail();resetLimit();render();});
 function updateProgress(){const total=POINTS.length,done=POINTS.filter(p=>visited.has(p.id)).length;document.getElementById('progressText').textContent=`Progresso: ${done}/${total} (${total?Math.round(done/total*100):0}%)`;document.getElementById('progressFill').style.width=(total?done/total*100:0)+'%';const by={};POINTS.forEach(p=>{by[p.category]=by[p.category]||[0,0];by[p.category][1]++;if(visited.has(p.id))by[p.category][0]++});document.getElementById('progressCats').textContent=Object.entries(by).map(([c,v])=>`${labels[c]||c} ${v[0]}/${v[1]}`).join(' · ')}
 
-document.getElementById("siteTitle").addEventListener("click",()=>{location.hash="";location.reload();});
+function resetAll(){document.getElementById("search").value="";clearBtn.hidden=true;document.getElementById("filter").selectedIndex=0;document.getElementById("regionFilter").value="";document.getElementById("chapterFilter").value="";document.getElementById("sectorFilter").value="";selectedIds.clear();clearDetail();resetLimit();render();map.fitBounds([[300,300],[760,760]]);window.scrollTo({top:0,behavior:"smooth"});}
+document.getElementById("siteTitle").addEventListener("click",resetAll);
 
-document.getElementById("progressBox").addEventListener("click",()=>{const c=document.getElementById("progressCats");c.style.display=c.style.display==="block"?"none":"block";});
+const progressBox=document.getElementById("progressBox");function toggleProgress(){const c=document.getElementById("progressCats");const open=c.style.display!=="block";c.style.display=open?"block":"none";progressBox.setAttribute("aria-expanded",String(open));}progressBox.addEventListener("click",toggleProgress);progressBox.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggleProgress();}});
