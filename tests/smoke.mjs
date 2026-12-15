@@ -41,5 +41,6 @@ check("filtro de capítulo reseta a lista", js.text.includes("chapterFilter').ad
 check("progresso abre só no clique/teclado", js.text.includes("toggleProgress")&&!css.text.includes("#progressBox:hover"));
 check("estado vazio com limpar filtros", js.text.includes("clearFiltersBtn"));
 check("privacidade cita Vercel e GitHub Pages", priv.text.includes("Vercel")&&priv.text.includes("GitHub Pages"));
+check("contador de visitas presente e divulgado na privacidade", home.text.includes("/_vercel/insights/script.js")&&priv.text.includes("Vercel Analytics")&&priv.text.includes("não usa cookies")&&!priv.text.includes("análise de comportamento"));
 console.log(fails ? `\n${fails} falha(s)` : "\nTudo certo");
 process.exit(fails ? 1 : 0);

@@ -42,7 +42,7 @@ Site público de fã, sem afiliação com a Rockstar, com mapa interativo de Leo
 - Rodapé: crédito dos tiles GTADB CC BY 4.0, site de fã sem afiliação, posições aproximadas, "Site criado com ajuda de IA; pode conter erros, confira no jogo.", link de privacidade.
 
 ## Privacidade e LGPD
-- Sem cadastro, sem dados pessoais, sem cookies de rastreamento, sem anúncios, sem banco de dados de usuários.
+- Sem cadastro, sem dados pessoais identificáveis, sem cookies de rastreamento, sem anúncios, sem banco de dados de usuários. Contagem de visitas pelo Vercel Analytics (grátis, sem cookies, só números agregados), divulgada na página de privacidade.
 - Progresso só no aparelho do visitante; atualizações do site não apagam o progresso.
 - Página privacidade.html explica isso e os serviços externos (hospedagem, fontes, fotos).
 
