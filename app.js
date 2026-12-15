@@ -4,16 +4,8 @@ const labels={missoes:"Missões",armas:"Armas",carros:"Carros",coletaveis:"Colet
 let selected=null;const selectedIds=new Set();let listLimit=300;function resetLimit(){listLimit=300}
 const visited=new Set(JSON.parse(localStorage.getItem("mapa-gta6-visited")||"[]"));
 function saveVisited(){localStorage.setItem("mapa-gta6-visited",JSON.stringify([...visited]))}
-function regionOf(p){const r=(p.region+" "+p.name).toLowerCase();
- if(/vice city|vice beach|ocean beach|downtown|crosstown|stockyard|rockridge|balsero|salton|tequesta|little cuba|la perle|peacock|decor|southside|washington|waxman|vespucci|starfish|dalton|vice-dale/.test(r))return"vice";
- if(/key lento|leonida keys|permit|southwind|mile zero|catalan|shoeless|goose key/.test(r))return"keys";
- if(/port gellhorn|kelly|frogswater|starlet/.test(r))return"gellhorn";
- if(/ambrosia/.test(r))return"ambrosia";
- if(/mount kalaga|lummox|grayson|millport|bonanza|hyde|moreau|tallaloko/.test(r))return"kalaga";
- if(/belville|waning sands|leonard|evergreen|lake leonida/.test(r))return"leonard";
- if(/grassrivers|hamlet|watson|capri|mariana|pelican/.test(r))return"grass";
- return p.y>76?"keys":p.x>60&&p.y>38?"vice":p.y<26?"kalaga":p.x<38?"gellhorn":"grass";}
-const sectorBounds={vice:[58,38,92,62],keys:[22,74,66,92],gellhorn:[14,26,44,52],ambrosia:[40,30,60,48],kalaga:[28,6,76,30],grass:[26,52,68,78],leonard:[56,20,92,42],"":[14,6,92,92]};
+function regionOf(p){const m={"Vice City e Vice Beach":"vice","Leonida Keys":"keys","Port Gellhorn e Kelly County":"gellhorn","Ambrosia":"ambrosia","Mount Kalaga e Lummox County":"kalaga","Leonard County (Belville e Waning Sands)":"leonard","Grassrivers, Hamlet e Mariana County":"grass"};return m[p.region]||"grass";}
+const sectorBounds={vice:[38,36,65,62],keys:[8,74,44,91],gellhorn:[6,27,38,52],ambrosia:[30,27,44,45],kalaga:[13,7,56,27],grass:[9,45,44,74],leonard:[44,28,59,38],"":[6,7,65,91]};
 function sectorOf(p,rf){const b=sectorBounds[rf||regionOf(p)]||sectorBounds[""];const cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2;const dx=(p.x-cx)/((b[2]-b[0])/2),dy=(p.y-cy)/((b[3]-b[1])/2);
  if(Math.abs(dx)<0.34&&Math.abs(dy)<0.34)return"centro";
  return Math.abs(dy)>=Math.abs(dx)?(dy<0?"norte":"sul"):(dx<0?"oeste":"leste");}
@@ -79,7 +71,7 @@ document.getElementById("regionFilter").addEventListener("change",e=>{selectedId
  if(!e.target.value){map.fitBounds([[300,300],[760,760]]);return;}
  map.fitBounds([latlng({x:b[0],y:b[3]}),latlng({x:b[2],y:b[1]})]);});
 function loadPoints(){const st=document.getElementById("loadStatus");st.hidden=false;st.innerHTML="Carregando pontos…";document.getElementById("resultCount").textContent="Carregando pontos…";
- fetch("https://maurojunges.github.io/mapa-gta-6/points.json?v=3662starlet20261214").then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>{POINTS=d;POINTS.forEach(p=>p._search=norm(p.name+" "+p.region+" "+labels[p.category]+" "+p.description));st.hidden=true;const m=location.hash.match(/ponto=([^&]+)/);if(m){const p=POINTS.find(x=>String(x.id)===decodeURIComponent(m[1]));if(p){selectedIds.add(p.id);select(p);render();map.setView(latlng(p),3);return;}}render();}).catch(()=>{st.hidden=false;st.innerHTML='Não foi possível carregar os pontos. <button type="button" id="retryLoad">Tentar de novo</button>';document.getElementById("retryLoad").onclick=loadPoints;document.getElementById("resultCount").textContent="Erro ao carregar os pontos.";});}
+ fetch("https://maurojunges.github.io/mapa-gta-6/points.json?v=3662pinos20261214").then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>{POINTS=d;POINTS.forEach(p=>p._search=norm(p.name+" "+p.region+" "+labels[p.category]+" "+p.description));st.hidden=true;const m=location.hash.match(/ponto=([^&]+)/);if(m){const p=POINTS.find(x=>String(x.id)===decodeURIComponent(m[1]));if(p){selectedIds.add(p.id);select(p);render();map.setView(latlng(p),3);return;}}render();}).catch(()=>{st.hidden=false;st.innerHTML='Não foi possível carregar os pontos. <button type="button" id="retryLoad">Tentar de novo</button>';document.getElementById("retryLoad").onclick=loadPoints;document.getElementById("resultCount").textContent="Erro ao carregar os pontos.";});}
 loadPoints();
 
 document.getElementById('shareBtn').addEventListener('click',async()=>{if(!selected)return;const url=location.origin+location.pathname+'#ponto='+encodeURIComponent(selected.id);if(navigator.share)await navigator.share({title:selected.name,url});else{await navigator.clipboard.writeText(url);alert('Link copiado: '+url)}});
