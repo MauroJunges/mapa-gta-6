@@ -44,5 +44,14 @@ check("privacidade cita Vercel e GitHub Pages", priv.text.includes("Vercel")&&pr
 check("contador de visitas presente e divulgado na privacidade", home.text.includes("/_vercel/insights/script.js")&&priv.text.includes("Vercel Analytics")&&priv.text.includes("não usa cookies")&&!priv.text.includes("análise de comportamento"));
 check("prévia de compartilhamento com endereço oficial", home.text.includes('property="og:url" content="https://mapa-gta6.vercel.app/"')&&home.text.includes('rel="canonical" href="https://mapa-gta6.vercel.app/"'));
 check("compartilhar ponto gera sempre o endereço oficial", js.text.includes("'https://mapa-gta6.vercel.app/#ponto='")&&!js.text.includes("location.origin+location.pathname"));
+const manifestRes = await fetch(base + "manifest.webmanifest");
+const manifest = await manifestRes.json().catch(() => ({}));
+const iconSizes = (manifest.icons || []).filter(i => i.type === "image/png").map(i => i.sizes);
+check("manifest instalável com ícones PNG 192 e 512", manifestRes.status === 200 && iconSizes.includes("192x192") && iconSizes.includes("512x512") && manifest.display === "standalone" && !!manifest.start_url);
+for (const icon of ["/icon-192.png", "/icon-512.png"]) {
+  const r = await fetch(base.replace(/\/$/, "") + icon);
+  check("ícone " + icon + " responde PNG", r.status === 200 && (r.headers.get("content-type") || "").includes("image/png"));
+}
+check("botão instalar com alternativa manual no celular", home.text.includes("Adicionar à tela inicial") && home.text.includes("beforeinstallprompt"));
 console.log(fails ? `\n${fails} falha(s)` : "\nTudo certo");
 process.exit(fails ? 1 : 0);
