@@ -153,3 +153,6 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 #resultCount{grid-column:1/-1}
 .garland{top:0!important;z-index:1!important;pointer-events:none}
 h1{position:relative;z-index:2;margin-top:28px!important}
+#progressBox{order:99}
+#progressCats{display:none}
+#progressBox:hover #progressCats,#progressBox:focus-within #progressCats{display:block}
