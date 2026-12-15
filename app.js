@@ -77,3 +77,5 @@ loadPoints();
 document.getElementById('shareBtn').addEventListener('click',async()=>{if(!selected)return;const url=location.origin+location.pathname+'#ponto='+encodeURIComponent(selected.id);if(navigator.share)await navigator.share({title:selected.name,url});else{await navigator.clipboard.writeText(url);alert('Link copiado: '+url)}});
 document.getElementById('chapterFilter').addEventListener('change',()=>{selectedIds.clear();clearDetail();render();});
 function updateProgress(){const total=POINTS.length,done=POINTS.filter(p=>visited.has(p.id)).length;document.getElementById('progressText').textContent=`Progresso: ${done}/${total} (${total?Math.round(done/total*100):0}%)`;document.getElementById('progressFill').style.width=(total?done/total*100:0)+'%';const by={};POINTS.forEach(p=>{by[p.category]=by[p.category]||[0,0];by[p.category][1]++;if(visited.has(p.id))by[p.category][0]++});document.getElementById('progressCats').textContent=Object.entries(by).map(([c,v])=>`${labels[c]||c} ${v[0]}/${v[1]}`).join(' · ')}
+
+document.getElementById("siteTitle").addEventListener("click",()=>{location.hash="";location.reload();});
