@@ -29,6 +29,7 @@ check("filtros em duas colunas no celular", css.text.includes(".controls{grid-te
 check("filtros empilhados no celular", css.text.includes(".controls{display:grid;grid-template-columns:1fr;gap:10px}"));
 check("grupo de pinos abre em leque com linhas", js.text.includes("spiderLegPolylineOptions")&&js.text.includes("spiderfyOnMaxZoom:true"));
 check("Waning Sands fora do mar", pts.filter(p=>[599,585,583,78,62,658,3403,3259].includes(p.id)).every(p=>p.x<54));
+check("Ocean Beach fora do mar", pts.filter(p=>[3302,3303,3304,3311,3312,3313,3314,3338,3384,3385,3274].includes(p.id)).every(p=>p.x>58.5));
 check("ids únicos (link e visitado sem colisão)", new Set(pts.map(p=>p.id)).size===pts.length);
 check("sem foto de região", !pts.some(p=>p.photoScope==="regiao"));
 const priv = await get("privacidade.html");
