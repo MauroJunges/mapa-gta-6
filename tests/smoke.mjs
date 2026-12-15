@@ -1,5 +1,5 @@
 // Teste funcional leve: roda depois do deploy com `node tests/smoke.mjs`
-const base = process.env.SITE || "https://gtavihelper-mau-f1ae.vercel.app/";
+const base = process.env.SITE || "https://mapa-gta6.vercel.app/";
 let fails = 0;
 const check = (name, ok) => { console.log((ok ? "OK  " : "FALHA ") + name); if (!ok) fails++; };
 const get = async (path) => { const r = await fetch(base + path); return { status: r.status, text: await r.text() }; };

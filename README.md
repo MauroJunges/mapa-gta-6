@@ -3,7 +3,7 @@
 ## O que é
 Site público de fã, sem afiliação com a Rockstar, com mapa interativo de Leonida (GTA 6) e pinos de missões, itens e lugares para o jogador saber onde ir. Feito para compartilhar com amigos e amigos de amigos. Custo zero, sem domínio pago sem aprovação do dono (Mauro).
 
-- Site principal: https://gtavihelper-mau-f1ae.vercel.app/
+- Site principal: https://mapa-gta6.vercel.app/
 - Repositório: https://github.com/MauroJunges/mapa-gta-6
 - GitHub Pages (pontos): https://maurojunges.github.io/mapa-gta-6/
 - Fonte local: ~/workspace/mapa-gta-6-site/
