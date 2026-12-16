@@ -31,6 +31,7 @@ check("grupo de pinos abre em leque com linhas", js.text.includes("spiderLegPoly
 check("Waning Sands fora do mar", pts.filter(p=>[599,585,583,78,62,658,3403,3259].includes(p.id)).every(p=>p.x<54));
 check("Ocean Beach fora do mar", pts.filter(p=>[3302,3303,3304,3311,3312,3313,3314,3338,3384,3385,3274].includes(p.id)).every(p=>p.x>58.5));
 check("Key Lento/Watson Bay fora do mar", pts.filter(p=>[292,123,122,95,80,47,3340,3387].includes(p.id)||p.id==="academia-12").every(p=>p.x>36&&p.x<43&&p.y>77&&p.y<84)&&pts.filter(p=>[521,233,81,48,662,663,664,3294,3341].includes(p.id)).every(p=>p.x>27&&p.x<33&&p.y>65&&p.y<69));
+check("Gellhorn Raceway fora do mar", pts.filter(p=>[623,624,625,626,627,628,629,630,631,632,649,650].includes(p.id)).every(p=>p.x>19.3&&p.x<20.2&&p.y>38.5&&p.y<41.8));
 check("ids únicos (link e visitado sem colisão)", new Set(pts.map(p=>p.id)).size===pts.length);
 check("sem foto de região", !pts.some(p=>p.photoScope==="regiao"));
 const priv = await get("privacidade.html");
